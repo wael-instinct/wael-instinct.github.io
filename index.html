@@ -2,21 +2,1171 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>كشاف - اختبار النشر</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#0b57d0">
+<title>كشّاف · فاحص مخاطر التوكنات</title>
 <style>
-  body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0b1020;color:#eaf0ff;font-family:system-ui,"Segoe UI",Tahoma,sans-serif}
-  .card{max-width:520px;padding:32px 24px;text-align:center}
-  h1{font-size:28px;margin:0 0 12px}
-  p{line-height:1.8;color:#9fb0d0;margin:0}
-  .dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#3ddc97;margin-inline-end:8px}
+:root{
+  --bg:#eef1f5; --card:#ffffff; --ink:#0f1418; --ink2:#39434f; --line:#cdd5df;
+  --accent:#0b57d0; --accent-soft:#e8f0fe;
+  --red:#a3231c; --red-soft:#fdecea; --orange:#9a4b06; --orange-soft:#fff2e2;
+  --amber:#6b5300; --amber-soft:#fff9e0; --green:#14532d; --green-soft:#e6f4ea;
+  --slate:#28313c; --slate-soft:#e9edf2;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:"SF Arabic","Geeza Pro","Noto Naskh Arabic","Noto Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif;
+  font-size:19px; line-height:1.75;
+}
+body.hasbar{padding-bottom:104px}
+.wrap{max-width:660px;margin:0 auto;padding:0 12px 28px}
+header{background:linear-gradient(180deg,#0b57d0,#0a49b0);color:#fff;padding:18px 12px 16px;text-align:center}
+.brand{font-size:30px;font-weight:800;letter-spacing:.5px}
+.sub{font-size:17px;opacity:.95;margin-top:2px;line-height:1.45}
+.status,.tokenname,.ev,.calc,.fe{overflow-wrap:anywhere}
+.ev code{max-width:100%;overflow-wrap:anywhere}
+summary{min-height:44px}
+.disclaimer{
+  background:#fff9e0;color:#5a4600;border:2px solid #e8d48a;border-radius:12px;
+  padding:10px 12px;margin:12px 0;font-size:16.5px;line-height:1.6
+}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:0 0 14px;box-shadow:0 1px 2px rgba(16,24,40,.05)}
+h2{font-size:22px;margin:0 0 12px;line-height:1.4}
+h3{font-size:19.5px;margin:0;line-height:1.45}
+p{margin:0 0 10px}
+.muted{color:var(--ink2);font-size:16.5px}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 10px}
+.modes button{
+  min-height:60px;border-radius:14px;border:2px solid var(--line);background:#fff;
+  font-family:inherit;font-size:18.5px;font-weight:700;color:var(--ink2);padding:6px 8px
+}
+.modes button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.tax-setting{display:flex;align-items:center;gap:10px;margin:0 0 14px;padding:9px 12px;background:#fff;border:1px solid var(--line);border-radius:12px}
+.tax-setting label{flex:1;margin:0;font-size:16px}
+.tax-setting select{width:auto;min-width:105px;min-height:44px;padding:6px 10px;font-size:17px}
+label{display:block;font-weight:700;font-size:17.5px;margin:12px 0 6px}
+select,input{
+  width:100%;min-height:56px;border:2px solid var(--line);border-radius:12px;
+  padding:10px 12px;font-family:inherit;font-size:19px;background:#fff;color:var(--ink)
+}
+input{dir:ltr;text-align:left;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:17px}
+select:focus,input:focus,button:focus-visible{outline:3px solid #7aa7ff;outline-offset:2px}
+.btn{
+  display:block;width:100%;min-height:60px;border-radius:14px;border:2px solid var(--accent);
+  background:var(--accent);color:#fff;font-family:inherit;font-size:20px;font-weight:800;margin-top:14px
+}
+.btn:active{transform:translateY(1px)}
+.btn.ghost{background:#fff;color:var(--accent)}
+.btn[disabled]{opacity:.6}
+.status{border-radius:12px;padding:12px 14px;margin-top:12px;font-size:17.5px;line-height:1.65;border:2px solid}
+.status.load{background:var(--accent-soft);border-color:#9dbcff;color:#0b3d91}
+.status.ok{background:var(--green-soft);border-color:#8fc6a2;color:var(--green)}
+.status.err{background:var(--red-soft);border-color:#e6a39e;color:var(--red)}
+.status.warn{background:var(--amber-soft);border-color:#e0cd7a;color:var(--amber)}
+.status ul{margin:8px 0 0;padding-inline-start:22px}
+.status li{margin-bottom:6px}
+.facts-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}
+.fact{background:#f6f8fb;border:1px solid #e2e8f0;border-radius:12px;padding:10px 12px}
+.fact .k{font-size:15.5px;color:var(--ink2);font-weight:700}
+.fact .v{font-size:19px;font-weight:800;margin-top:2px;word-break:break-word}
+.fact .n{font-size:14.5px;color:var(--orange);margin-top:2px}
+.fact.wide{grid-column:1 / -1}
+.tokenname{font-size:24px;font-weight:800;margin-bottom:2px}
+.sev{display:inline-block;padding:3px 11px;border-radius:999px;font-size:15px;font-weight:800;color:#fff;white-space:nowrap}
+.sev-c{background:var(--red)} .sev-h{background:#b45309} .sev-m{background:#4b5563}
+.chk{border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px;background:#fff}
+.chk.answered-no{border-color:#e6a39e;background:#fffafa}
+.chk.answered-yes{border-color:#9ccdae;background:#fbfffc}
+.chk-head{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
+.chk-head h3{flex:1}
+.ev{margin:8px 0 0;font-size:16.5px;color:var(--ink2)}
+.ev code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:15.5px;background:#eef1f5;border-radius:6px;padding:1px 6px;direction:ltr;display:inline-block}
+.calc{font-size:16.5px;color:var(--ink);background:#f6f8fb;border-radius:10px;padding:8px 10px;margin:8px 0 0}
+.calc.partial{background:var(--orange-soft);color:var(--orange)}
+.ans{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:12px}
+.ans button{
+  min-height:54px;border-radius:12px;border:2px solid var(--line);background:#fff;
+  font-family:inherit;font-size:18px;font-weight:700;color:var(--ink2);padding:4px
+}
+.ans button.yes[aria-checked="true"]{border-color:#1b6b3a;background:var(--green-soft);color:var(--green)}
+.ans button.no[aria-checked="true"]{border-color:var(--red);background:var(--red-soft);color:var(--red)}
+.ans button.unk[aria-checked="true"]{border-color:#4b5563;background:var(--slate-soft);color:var(--slate)}
+.tagauto{display:inline-block;margin-top:8px;font-size:15px;font-weight:700;color:#0b3d91;background:var(--accent-soft);border-radius:999px;padding:2px 10px}
+.tagmanual{display:inline-block;margin-top:8px;font-size:15px;font-weight:700;color:#5a4600;background:var(--amber-soft);border-radius:999px;padding:2px 10px}
+details{margin-top:10px}
+summary{cursor:pointer;font-weight:700;font-size:17px;color:var(--accent);padding:6px 0;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"▾ ";font-size:15px}
+details[open] summary::before{content:"▴ "}
+details p{font-size:16.8px;margin:8px 0 0}
+details b{color:var(--ink)}
+.grp{font-size:18px;font-weight:800;color:var(--ink2);margin:18px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--line)}
+.verdict{border-radius:14px;padding:16px;border:2px solid;margin-bottom:14px}
+.v-title{font-size:24px;font-weight:800;line-height:1.35}
+.v-sub{font-size:17px;margin-top:6px}
+.v-red{background:var(--red-soft);border-color:#d98b85;color:var(--red)}
+.v-orange{background:var(--orange-soft);border-color:#e3b57f;color:var(--orange)}
+.v-amber{background:var(--amber-soft);border-color:#e0cd7a;color:var(--amber)}
+.v-green{background:var(--green-soft);border-color:#8fc6a2;color:var(--green)}
+.v-slate{background:var(--slate-soft);border-color:#aab4c0;color:var(--slate)}
+.coverline{display:flex;justify-content:space-between;font-size:16.5px;font-weight:700;color:var(--ink2);margin-bottom:6px}
+.meter{height:14px;border-radius:999px;background:#dfe5ec;overflow:hidden;margin-bottom:14px}
+.meter i{display:block;height:100%;background:var(--accent)}
+.flags{list-style:none;margin:0 0 14px;padding:0}
+.flags li{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px}
+.flags .ft{font-weight:800;font-size:17.5px;margin-top:4px}
+.flags .fe{font-size:15.5px;color:var(--ink2);margin-top:2px}
+.unv{list-style:none;margin:0 0 14px;padding:0}
+.unv li{padding:8px 12px;border-radius:10px;background:#f6f8fb;border:1px solid #e2e8f0;margin-bottom:6px;font-size:16.5px}
+pre.report{
+  direction:rtl;white-space:pre-wrap;word-break:break-word;background:#f6f8fb;border:1px solid #e2e8f0;
+  border-radius:12px;padding:12px;font-family:inherit;font-size:16px;line-height:1.7;margin:12px 0 0;max-height:420px;overflow:auto
+}
+.bar{
+  position:fixed;inset-inline:0;bottom:0;z-index:60;background:#fff;border-top:2px solid var(--line);
+  padding:10px 12px calc(10px + env(safe-area-inset-bottom));display:flex;gap:10px;align-items:center;
+  box-shadow:0 -2px 10px rgba(16,24,40,.08)
+}
+.bar .bt{flex:1;font-size:16.5px;font-weight:800;line-height:1.35}
+.bar button{
+  min-height:54px;min-width:132px;border-radius:12px;border:2px solid var(--accent);background:var(--accent);
+  color:#fff;font-family:inherit;font-size:17px;font-weight:800;padding:0 14px
+}
+.hidden{display:none !important}
+.foot{text-align:center;font-size:15px;color:var(--ink2);padding:6px 4px 20px;line-height:1.7}
 </style>
 </head>
 <body>
-  <div class="card">
-    <h1>كشاف</h1>
-    <p><span class="dot"></span>صفحة اختبار النشر — سيتم استبدالها بالنسخة النهائية.</p>
-    <p style="margin-top:14px;font-size:13px">Deploy smoke test placeholder.</p>
+<header>
+  <div class="brand">كشّاف</div>
+  <div class="sub">فاحص مخاطر العملات والتوكنات</div>
+  <div class="sub">اختار الشبكة والصق عنوان العقد في خانة الفحص تحت.</div>
+</header>
+<div class="wrap">
+  <div class="disclaimer">
+    <b>قبل أي حاجة:</b> الأداة دي بتجمع معلومات عامة من بيانات عامة وإجاباتك، وبتوريك صورة أوضح.
+    هي <b>مش نصيحة استثمارية</b>، ومش ضمان إن التوكن آمن أو خطير. القرار النهائي قرارك إنت.
   </div>
+  <div class="modes" role="tablist" aria-label="نوع الأداة">
+    <button type="button" role="tab" id="modeToken" aria-selected="true" data-mode="token">عملة أو توكن</button>
+    <button type="button" role="tab" id="modeRwa" aria-selected="false" data-mode="rwa">أصل حقيقي مرمّز</button>
+  </div>
+  <p class="muted" id="modeNote"></p>
+  <div class="tax-setting">
+    <label for="taxThreshold">حد رسوم الشراء والبيع داخل التوكن</label>
+    <select id="taxThreshold">
+      <option value="5">5%</option>
+      <option value="10">10%</option>
+      <option value="15">15%</option>
+      <option value="25">25%</option>
+    </select>
+  </div>
+
+  <section class="card">
+    <h2>١. الفحص التلقائي</h2>
+    <p class="muted">اختار الشبكة، والصق عنوان العقد (Contract Address)، واضغط «افحص الآن». هنعبّي الفحوص اللي عنها بيانات، والباقي تتأكد منه بنفسك.</p>
+    <label for="chain">الشبكة</label>
+    <select id="chain">
+      <option value="56" selected>BNB Smart Chain (BSC)</option>
+      <option value="1">إيثيريوم (Ethereum)</option>
+      <option value="137">بوليجون (Polygon)</option>
+      <option value="42161">أربيتروم (Arbitrum)</option>
+      <option value="10">أوبتيميزم (Optimism)</option>
+      <option value="8453">بيس (Base)</option>
+    </select>
+    <label for="addr">عنوان العقد</label>
+    <input id="addr" type="text" inputmode="text" autocapitalize="off" autocomplete="off" spellcheck="false"
+           dir="ltr" placeholder="0x..." aria-describedby="addrHelp">
+    <p class="muted" id="addrHelp" style="margin-top:6px">العنوان بيبدأ بـ 0x وطوله 42 حرف. تلاقيه في صفحة التوكن على الموقع أو المحفظة.</p>
+    <button type="button" class="btn" id="scanBtn">افحص الآن</button>
+    <div class="status hidden" id="status" role="status" aria-live="polite"></div>
+  </section>
+
+  <section class="card hidden" id="factsCard">
+    <h2>بطاقة الحقائق</h2>
+    <div id="factsBody"></div>
+  </section>
+
+  <section class="card">
+    <h2>٢. الفحوص</h2>
+    <p class="muted" id="legend">
+      كل فحص مكتوب بصيغة أمان: <b>نعم</b> معناها الوضع سليم، <b>لا</b> معناها فيه خطر،
+      <b>لم أتحقق</b> معناها معنديش معلومة. اضغط على «ليه مهم؟» لو عايز تعرف السبب وإزاي تتأكد بنفسك.
+    </p>
+    <div class="hidden" id="rwaNote">
+      <div class="status warn">
+        <b>مهم:</b> بيانات الفحص التلقائي بتغطي كود العقد والتداول بس. هي <b>مش</b> بتقول حاجة عن ترخيص المُصدر،
+        ولا عن حق الاسترداد، ولا عن أمين الحفظ. الفحوص الثلاثة دي لازم تجاوبها بنفسك من أوراق المُصدر.
+      </div>
+    </div>
+    <button type="button" class="btn ghost hidden" id="onlyUnv" aria-pressed="false"></button>
+    <div id="checks"></div>
+  </section>
+
+  <section class="card" id="resultCard">
+    <h2>٣. النتيجة</h2>
+    <div id="resultBody">
+      <p class="muted">لسه مفيش إجابات. جاوب على الفحوص (أو اعمل فحص تلقائي) والنتيجة هتظهر هنا.</p>
+    </div>
+  </section>
+
+  <div class="foot">
+    البيانات من GoPlus Token Security API · api.gopluslabs.io<br>
+    كشّاف أداة معلومات عامة، مش نصيحة استثمارية ولا ضمان.
+  </div>
+</div>
+
+<div class="bar hidden" id="bar">
+  <div class="bt" id="barText">…</div>
+  <button type="button" id="barBtn">شوف النتيجة</button>
+</div>
+
+<noscript>
+  <div class="wrap"><div class="status err">الصفحة دي محتاجة JavaScript شغال في المتصفح. فعّله وأعد تحميل الصفحة.</div></div>
+</noscript>
+
+<script>
+(function(){
+"use strict";
+
+/* ---------- helpers ---------- */
+function b01(d,k){
+  if(!d) return null;
+  var v = d[k];
+  if(v===1 || v==="1") return "1";
+  if(v===0 || v==="0") return "0";
+  return null;
+}
+function num(v){
+  if(v===null || v===undefined) return null;
+  var s = String(v).trim();
+  if(s==="") return null;
+  var n = Number(s);
+  return isFinite(n) ? n : null;
+}
+function fraction(v){
+  var n = num(v);
+  return n===null || n<0 || n>1 ? null : n;
+}
+function holderSummary(d){
+  var list = Array.isArray(d.holders) ? d.holders.slice(0,10) : [];
+  var all = 0, locked = 0;
+  if(!list.length) return null;
+  for(var i=0;i<list.length;i++){
+    var h = list[i], p = h && fraction(h.percent);
+    if(p==null || (b01(h,"is_locked")===null && p>0)) return null;
+    all += p;
+    if(b01(h,"is_locked")==="1") locked += p;
+  }
+  // The API publishes rounded percentages; tolerate tiny rounding error only.
+  if(all>1.00001) return null;
+  return {all:Math.min(all,1), locked:Math.min(locked,1), free:Math.min(all-locked,1)};
+}
+function fmtPct(f){
+  if(f===null || f===undefined || !isFinite(f)) return null;
+  var p = f*100;
+  if(p===0) return "0%";
+  if(p<0.01) return p.toFixed(4)+"%";
+  if(p<1) return p.toFixed(2)+"%";
+  return p.toFixed(2).replace(/\.?0+$/,"")+"%";
+}
+function fmtNum(n){
+  if(n===null || !isFinite(n)) return null;
+  try { return n.toLocaleString("en-US"); } catch(e){ return String(n); }
+}
+function short(a){
+  if(!a || typeof a!=="string" || a.length<12) return a || "";
+  return a.slice(0,6)+"…"+a.slice(-4);
+}
+
+var SEV = {critical:{label:"حرج", cls:"sev-c"}, high:{label:"مرتفع", cls:"sev-h"}, mid:{label:"متوسط", cls:"sev-m"}};
+var GROUPS = [
+  {id:"code", label:"التحكم في العقد والكود"},
+  {id:"trade", label:"التداول والضرائب"},
+  {id:"dist", label:"التوزيع والتركيز"},
+  {id:"issuer", label:"المُصدر والحق القانوني"}
+];
+
+/* ---------- checks ---------- */
+var CHECKS = [
+{ id:"is_open_source", g:"code", sev:"critical",
+  title:"الكود المصدري مفتوح ومتاح للمراجعة",
+  why:"لو الكود مش منشور، محدش يعرف العقد جواه إيه. ممكن يكون فيه باب خلفي يخلي المالك يتحكم في فلوسك من غير ما حد يشوف.",
+  how:"افتح صفحة العقد على المستكشف (BscScan أو Etherscan) ودور على تبويب Contract. لو مكتوب Verified، فالكود منشور ومطابق.",
+  auto:function(d){
+    var v = b01(d,"is_open_source");
+    if(v===null) return {note:"الخدمة مارجّعتش قيمة واضحة للحقل is_open_source، فالسؤال ده محتاج تتأكد منه بنفسك."};
+    return {answer: v==="1" ? "yes" : "no", ev:"is_open_source = "+v,
+      calc: v==="1" ? "الخدمة بتقول إن الكود منشور ومتاح للمراجعة." : "الخدمة بتقول إن الكود غير منشور على المستكشف."};
+  }},
+
+{ id:"is_honeypot", g:"code", sev:"critical",
+  title:"التوكن مش مصيدة بيع (Honeypot)",
+  why:"المصيدة معناها إنك تقدر تشتري ومش تقدر تبيع. فلوسك تتحبس جوه التوكن.",
+  how:"افحص العقد بأداة محاكاة بيع مستقلة. نتيجة المحاكاة مش ضمان إن البيع هيفضل متاح.",
+  auto:function(d){
+    var v = b01(d,"is_honeypot");
+    if(v===null) return {note:"الخدمة مارجّعتش قيمة واضحة للحقل is_honeypot، فالسؤال ده محتاج تتأكد منه بنفسك."};
+    return {answer: v==="0" ? "yes" : "no", ev:"is_honeypot = "+v,
+      calc: v==="1" ? "الخدمة بتقول إن العقد بيسمح بالشراء ويمنع البيع." : "الخدمة بتقول إن العقد مش مصيدة بيع."};
+  }},
+
+{ id:"owner_change_balance", g:"code", sev:"critical",
+  title:"المالك مش قادر يغيّر أرصدة حاملي التوكن",
+  why:"لو العقد فيه دالة بتخلي المالك يعدّل رصيد أي محفظة، فهو يقدر يمسح رصيدك أو يزوّد رصيده في أي لحظة.",
+  how:"على المستكشف، ابحث في كود العقد عن دوال زي setBalance أو setBalances أو أي دالة بتحوّل توكنات من غير إذن صاحبها.",
+  auto:function(d){
+    var v = b01(d,"owner_change_balance");
+    if(v===null) return {note:"الحقل owner_change_balance مش موجود أو مش واضح في رد الخدمة."};
+    return {answer: v==="0" ? "yes" : "no", ev:"owner_change_balance = "+v,
+      calc: v==="1" ? "الخدمة بتقول إن المالك يقدر يغيّر أرصدة الحاملين." : "الخدمة بتقول إن المالك مش قادر يغيّر الأرصدة."};
+  }},
+
+{ id:"hidden_owner", g:"code", sev:"critical",
+  title:"مفيش مالك خفي",
+  why:"المالك الخفي معناه إن فيه عنوان عنده صلاحيات تحكم مش باين. يعني حد يقدر يتحكم في التوكن من غير ما تعرف مين.",
+  how:"على المستكشف، شوف دالة owner() أو getOwner(). لو رجّعت عنوان مش معلن، اسأل فريق التوكن مين ده وليه.",
+  auto:function(d){
+    var v = b01(d,"hidden_owner");
+    if(v===null) return {note:"الحقل hidden_owner مش موجود أو مش واضح في رد الخدمة."};
+    return {answer: v==="0" ? "yes" : "no", ev:"hidden_owner = "+v,
+      calc: v==="1" ? "الخدمة بتقول إن فيه مالك خفي للعقد." : "الخدمة بتقول إن مفيش مالك خفي."};
+  }},
+
+{ id:"can_take_back_ownership", g:"code", sev:"critical",
+  title:"الملكية مش ممكن ترجع للمالك بعد ما يتنازل عنها",
+  why:"لو المالك يقدر يرجّع الملكية بعد ما قال إنه تنازل، فالتنازل شكلي، ويرجع يتحكم في التوكن وقت ما يحب.",
+  how:"شوف دالة renounceOwnership في الكود: هل فيها شرط بيمنع الاسترجاع؟ لو لأ، التنازل مش نهائي.",
+  auto:function(d){
+    var v = b01(d,"can_take_back_ownership");
+    if(v===null) return {note:"الحقل can_take_back_ownership مش موجود أو مش واضح في رد الخدمة."};
+    return {answer: v==="0" ? "yes" : "no", ev:"can_take_back_ownership = "+v,
+      calc: v==="1" ? "الخدمة بتقول إن المالك يقدر يرجّع الملكية." : "الخدمة بتقول إن الملكية مش هترجع للمالك."};
+  }},
+
+{ id:"selfdestruct", g:"code", sev:"critical",
+  title:"العقد مافيهوش وظيفة تدمير ذاتي (selfdestruct)",
+  why:"لو العقد فيه selfdestruct، المالك يقدر يمسح العقد بالكامل، والتوكن يختفي من المحافظ.",
+  how:"ابحث في كود العقد على المستكشف عن كلمة selfdestruct، وشوف مين عنده صلاحية تنفيذها.",
+  auto:function(d){
+    var v = b01(d,"selfdestruct");
+    if(v===null) return {note:"الحقل selfdestruct مش موجود أو مش واضح في رد الخدمة."};
+    return {answer: v==="0" ? "yes" : "no", ev:"selfdestruct = "+v,
+      calc: v==="1" ? "الخدمة بتقول إن العقد فيه وظيفة تدمير ذاتي." : "الخدمة بتقول إن مفيش تدمير ذاتي في العقد."};
+  }},
+
+{ id:"cannot_buy", g:"code", sev:"critical",
+  title:"التوكن قابل للشراء فعلاً",
+  why:"بعض العقود بتمنع الشراء تماماً، أو بتسمح بالشراء وتقفل البيع بعدها. في الحالتين مش هتقدر تخرج بفلوسك.",
+  how:"راجع سيولة السوق واستخدم محاكاة شراء وبيع، من غير ما تبعت فلوس حقيقية للاختبار.",
+  auto:function(d){
+    var v = b01(d,"cannot_buy");
+    if(v===null) return {note:"الحقل cannot_buy مش موجود أو مش واضح في رد الخدمة."};
+    return {answer: v==="0" ? "yes" : "no", ev:"cannot_buy = "+v,
+      calc: v==="1" ? "الخدمة بتقول إن العقد بيمنع الشراء." : "الخدمة بتقول إن الشراء مسموح."};
+  }},
+
+{ id:"is_mintable", g:"code", sev:"high",
+  title:"العقد مافيهوش وظيفة لسك توكنات جديدة (mint)",
+  why:"لو المنشئ يقدر يسك توكنات جديدة بلا حد، يقدر يزوّد المعروض ويقلل قيمة اللي معاك.",
+  how:"شوف دالة mint في العقد: مين يقدر يناديها، وهل فيها سقف أعلى للمعروض؟",
+  auto:function(d){
+    var v = b01(d,"is_mintable");
+    if(v===null) return {note:"الحقل is_mintable مش موجود أو مش واضح في رد الخدمة."};
+    return {answer: v==="0" ? "yes" : "no", ev:"is_mintable = "+v,
+      calc: v==="1" ? "الخدمة بتقول إن العقد بيسمح بسك توكنات جديدة." : "الخدمة بتقول إن مفيش سك إضافي."};
+  }},
+
+{ id:"transfer_pausable", g:"code", sev:"high",
+  title:"المالك مش قادر يوقف التحويلات",
+  why:"لو التحويلات قابلة للإيقاف، المالك يقدر يقفل البيع في أي لحظة، وإنت واقف مش قادر تخرج.",
+  how:"ابحث عن دالة pause / unpause في العقد، وشوف مين عنده الصلاحية.",
+  auto:function(d){
+    var v = b01(d,"transfer_pausable");
+    if(v===null) return {note:"الحقل transfer_pausable مش موجود أو مش واضح في رد الخدمة."};
+    return {answer: v==="0" ? "yes" : "no", ev:"transfer_pausable = "+v,
+      calc: v==="1" ? "الخدمة بتقول إن التحويلات قابلة للإيقاف." : "الخدمة بتقول إن التحويلات مش قابلة للإيقاف."};
+  }},
+
+{ id:"is_blacklisted", g:"code", sev:"high",
+  title:"مفيش قائمة سوداء تمنع عناوين من التداول",
+  why:"القائمة السوداء معناها إن المالك يقدر يمنع عنوانك من البيع أو التحويل، وده بيقفل عليك الخروج.",
+  how:"ابحث في كود العقد عن دوال blacklist أو addBlackList أو setBlackList.",
+  auto:function(d){
+    var v = b01(d,"is_blacklisted");
+    if(v===null) return {note:"الحقل is_blacklisted مش موجود أو مش واضح في رد الخدمة."};
+    return {answer: v==="0" ? "yes" : "no", ev:"is_blacklisted = "+v,
+      calc: v==="1" ? "الخدمة بتقول إن العقد فيه قائمة سوداء." : "الخدمة بتقول إن مفيش قائمة سوداء."};
+  }},
+
+{ id:"slippage_modifiable", g:"code", sev:"high",
+  title:"المالك مش قادر يعدّل نسبة الانزلاق (الضريبة) بعد الشراء",
+  why:"في توكنات كتير المالك يقدر يرفع ضريبة البيع لحد 100% بعد ما الناس تشتري. ده أشهر أسلوب نصب.",
+  how:"ابحث في الكود عن دوال زي setTaxes أو updateTax أو setFees، وشوف لو محمية بـ onlyOwner ومن غير سقف.",
+  auto:function(d){
+    var v = b01(d,"slippage_modifiable");
+    if(v===null) return {note:"الحقل slippage_modifiable مش موجود أو مش واضح في رد الخدمة."};
+    return {answer: v==="0" ? "yes" : "no", ev:"slippage_modifiable = "+v,
+      calc: v==="1" ? "الخدمة بتقول إن نسبة الانزلاق قابلة للتعديل." : "الخدمة بتقول إن نسبة الانزلاق مش قابلة للتعديل."};
+  }},
+
+{ id:"personal_slippage_modifiable", g:"code", sev:"high",
+  title:"مفيش انزلاق شخصي خاص بعنوانك",
+  why:"بعض العقود بتخلي المالك يحدد ضريبة مختلفة لعنوان معين، يعني ياخد منك إنت لوحدك من غير ما حد ياخد باله.",
+  how:"ابحث عن دوال زي setSpecialTax أو setPersonalTax أو excludeFromFee اللي بتتحدد لعنوان بعينه.",
+  auto:function(d){
+    var v = b01(d,"personal_slippage_modifiable");
+    if(v===null) return {note:"الحقل personal_slippage_modifiable مش موجود أو مش واضح في رد الخدمة."};
+    return {answer: v==="0" ? "yes" : "no", ev:"personal_slippage_modifiable = "+v,
+      calc: v==="1" ? "الخدمة بتقول إن فيه ضريبة شخصية قابلة للتعديل." : "الخدمة بتقول إن مفيش ضريبة شخصية."};
+  }},
+
+{ id:"trading_cooldown", g:"code", sev:"high",
+  title:"مفيش فترة تبريد قسرية بين الشراء والبيع",
+  why:"التبريد معناه إنك مش تقدر تبيع إلا بعد وقت معين من الشراء، وده بيمنعك تلحق تخرج من السوق.",
+  how:"ابحث في الكود عن cooldown أو lastBuyTime أو tradingStartTime.",
+  auto:function(d){
+    var v = b01(d,"trading_cooldown");
+    if(v===null) return {note:"الحقل trading_cooldown مش موجود أو مش واضح في رد الخدمة."};
+    return {answer: v==="0" ? "yes" : "no", ev:"trading_cooldown = "+v,
+      calc: v==="1" ? "الخدمة بتقول إن فيه فترة تبريد على التداول." : "الخدمة بتقول إن مفيش فترة تبريد."};
+  }},
+
+{ id:"external_call", g:"code", sev:"high",
+  title:"مفيش استدعاء لعقد خارجي في الوظائف الأساسية",
+  why:"الاستدعاء الخارجي جوه التحويل معناه إن العقد بينفّذ كود من عقد تاني مع كل عملية. ده باب لسلوك مش متوقع.",
+  how:"شوف في الكود لو دالة _transfer فيها call أو delegatecall لعقد خارجي.",
+  auto:function(d){
+    var v = b01(d,"external_call");
+    if(v===null) return {note:"الحقل external_call مش موجود أو مش واضح في رد الخدمة."};
+    return {answer: v==="0" ? "yes" : "no", ev:"external_call = "+v,
+      calc: v==="1" ? "الخدمة بتقول إن فيه استدعاء لعقد خارجي في الوظائف الأساسية." : "الخدمة بتقول إن مفيش استدعاء خارجي."};
+  }},
+
+{ id:"is_proxy", g:"code", sev:"mid",
+  title:"الخدمة لم ترصد عقد proxy",
+  why:"العقد الـ proxy ممكن صاحبه يستبدل الكود كله بعد ما تشتري، يعني كل القواعد اللي فحصتها تتغير في لحظة.",
+  how:"المستكشف بيعرض لو العقد Proxy Contract، وفيه لينك لعنوان التنفيذ (Implementation).",
+  auto:function(d){
+    var v = b01(d,"is_proxy");
+    if(v===null) return {note:"الحقل is_proxy مش موجود أو مش واضح في رد الخدمة."};
+    return {answer: v==="0" ? "yes" : "no", ev:"is_proxy = "+v,
+      calc: v==="1" ? "الخدمة رصدت عقد proxy. راجع صلاحيات الترقية بنفسك؛ الحقل ده مش بيحدد مين يقدر يغيّره." : "الخدمة بتقول إن العقد مش proxy."};
+  }},
+
+{ id:"is_whitelisted", g:"code", sev:"mid",
+  title:"مش لازم تكون في قائمة بيضاء عشان تتداول",
+  why:"لو التداول مسموح بس لقائمة عناوين معتمدة، فإنت غالباً مش هتقدر تبيع.",
+  how:"ابحث عن whitelist أو isWhitelisted في الكود، وشوف مين بيضيف العناوين.",
+  auto:function(d){
+    var v = b01(d,"is_whitelisted");
+    if(v===null) return {note:"الحقل is_whitelisted مش موجود أو مش واضح في رد الخدمة."};
+    return {answer: v==="0" ? "yes" : "no", ev:"is_whitelisted = "+v,
+      calc: v==="1" ? "الخدمة بتقول إن التداول محتاج قائمة بيضاء." : "الخدمة بتقول إن مفيش قائمة بيضاء."};
+  }},
+
+{ id:"anti_whale_modifiable", g:"code", sev:"mid",
+  title:"حدود الحيتان مش قابلة للتعديل",
+  why:"لو حدود الحيتان قابلة للتعديل، المالك يقدر يخنق التداول بحدود صغيرة تمنع أي حد يبيع غير هو.",
+  how:"ابحث عن setMaxTxAmount أو updateMaxWallet، وشوف لو فيه سقف أدنى مضمون.",
+  auto:function(d){
+    var v = b01(d,"anti_whale_modifiable");
+    if(v===null) return {note:"الحقل anti_whale_modifiable مش موجود أو مش واضح في رد الخدمة."};
+    return {answer: v==="0" ? "yes" : "no", ev:"anti_whale_modifiable = "+v,
+      calc: v==="1" ? "الخدمة بتقول إن حدود الحيتان قابلة للتعديل." : "الخدمة بتقول إن حدود الحيتان مش قابلة للتعديل."};
+  }},
+
+{ id:"honeypot_with_same_creator", g:"code", sev:"high",
+  title:"منشئ التوكن ماعملش توكنات مصيدة قبل كده",
+  why:"لو نفس العنوان عمل توكنات مصيدة قبل كده، دي من أقوى العلامات على إن النية مش سليمة.",
+  how:"خد عنوان المنشئ من بطاقة الحقائق، وشوفه على المستكشف: عمل إيه تاني؟",
+  auto:function(d){
+    var v = b01(d,"honeypot_with_same_creator");
+    if(v===null) return {note:"الحقل honeypot_with_same_creator مش موجود أو مش واضح في رد الخدمة."};
+    return {answer: v==="0" ? "yes" : "no", ev:"honeypot_with_same_creator = "+v,
+      calc: v==="1" ? "الخدمة بتقول إن نفس المنشئ عمل توكنات مصيدة." : "الخدمة ملقيتش توكنات مصيدة لنفس المنشئ."};
+  }}
+];
+
+CHECKS.push(
+{ id:"taxes", g:"trade", sev:"high",
+  title:"الضريبة على الشراء والبيع حتى الحد المختار",
+  why:"الضريبة بتتخصم من فلوسك مع كل عملية. ضريبة بيع عالية معناها إنك هتخرج بخسارة حتى لو السعر ما اتحركش.",
+  how:"راجع buy_tax و sell_tax، وتأكد بمحاكاة تداول. النسب دي رسوم داخل التوكن، مش ضرايب حكومية أو رسوم الشبكة.",
+  auto:function(d){
+    var bt = fraction(d.buy_tax), st = fraction(d.sell_tax);
+    var limit = state.taxThreshold / 100;
+    if(bt===null && st===null) return {note:"الخدمة ما رجّعتش نسب ضريبة معروفة. ده مش معناه صفر."};
+    if(bt===null || st===null){
+      var known = bt!==null ? ("الشراء "+fmtPct(bt)) : ("البيع "+fmtPct(st));
+      if((bt!==null ? bt : st)>limit) return {answer:"no", ev:"buy_tax = "+String(d.buy_tax)+" · sell_tax = "+String(d.sell_tax),
+        calc:"ضريبة "+known+" أعلى من حد "+state.taxThreshold+"%. النسبة التانية غير معروفة."};
+      return {note:"قيمة واحدة بس متاحة ("+known+")، والتانية غير معروفة. مش هنعتبر الفحص سليم من قيمة واحدة.",
+              ev:"buy_tax = "+String(d.buy_tax)+" · sell_tax = "+String(d.sell_tax)};
+    }
+    var mx = Math.max(bt,st);
+    return {answer: mx<=limit ? "yes" : "no",
+      ev:"buy_tax = "+String(d.buy_tax)+" · sell_tax = "+String(d.sell_tax),
+      calc:"حد الضريبة المسموح: "+state.taxThreshold+"%. ضريبة الشراء "+fmtPct(bt)+" وضريبة البيع "+fmtPct(st)+"."};
+  }},
+
+{ id:"is_in_dex", g:"trade", sev:"high",
+  title:"التوكن متاح للتداول في بورصة لامركزية (DEX)",
+  why:"لو التوكن مش متداول في DEX، مش هتلاقي مشتري بسهولة، وسعره ممكن يبقى رقم على الشاشة بس.",
+  how:"افتح PancakeSwap أو Uniswap والصق عنوان العقد في خانة البحث، وشوف لو فيه سوق فعلاً وحجم تداول.",
+  auto:function(d){
+    var v = b01(d,"is_in_dex");
+    if(v===null) return {note:"الحقل is_in_dex مش موجود أو مش واضح في رد الخدمة."};
+    return {answer: v==="1" ? "yes" : "no", ev:"is_in_dex = "+v,
+      calc: v==="1" ? "الخدمة بتقول إن للتوكن سوق على DEX." : "الخدمة بتقول إن مفيش سوق DEX للتوكن."};
+  }},
+
+{ id:"holder_count", g:"dist", sev:"high",
+  title:"عدد الحاملين كبير (500 أو أكثر)",
+  why:"التوكن اللي حامله 5 أو 10 محافظ سهل جداً التلاعب في سعره، ومحدش هيشتري منك وقت ما تحب تبيع.",
+  how:"شوف عدد الحاملين على صفحة Holders في المستكشف.",
+  auto:function(d){
+    var hc = num(d.holder_count);
+    if(hc===null) return {note:"الحقل holder_count مش موجود في رد الخدمة."};
+    if(hc<=0) return {note:"الخدمة رجّعت عدد حاملين صفر، وده مش معناه إن مفيش حاملين: معناه الرقم مش متاح للتوكن ده. مش هنعبّي إجابة.",
+      ev:"holder_count = "+String(d.holder_count)};
+    return {answer: hc>=500 ? "yes" : "no", ev:"holder_count = "+String(d.holder_count),
+      calc:"عدد الحاملين: "+fmtNum(hc)+"."};
+  }},
+
+{ id:"top10", g:"dist", sev:"high",
+  title:"الحصة غير المقفولة لأكبر 10 محافظ 50% أو أقل",
+  why:"لو 10 محافظ معاهم معظم التوكن، البيع منهم ممكن يضغط على السعر.",
+  how:"شوف صفحة Holders على المستكشف وتأكد من الحصص المقفولة ومدة القفل.",
+  auto:function(d){
+    var h = holderSummary(d);
+    if(!h) return {note:"بيانات الحصص أو حالة القفل لأكبر المحافظ مش متاحة أو ناقصة. الفحص محتاج تأكيد يدوي."};
+    var txt = "أكبر 10 محافظ معاهم "+fmtPct(h.all)+" من المعروض";
+    if(h.locked>0) txt += "، منهم "+fmtPct(h.locked)+" مصنّف مقفول أو محروق حسب GoPlus، والباقي "+fmtPct(h.free);
+    return {answer: h.free<=0.5+1e-12 ? "yes" : "no", ev:"holders[0..9].percent + is_locked", calc:txt+"."};
+  }},
+
+{ id:"creator_percent", g:"dist", sev:"high",
+  title:"حصة المنشئ أقل من 5%",
+  why:"لو المنشئ معاه نسبة كبيرة، فهو أول واحد هيبيع، والسعر هيقع عليك إنت.",
+  how:"شوف عنوان المنشئ (creator) ورصيده على المستكشف.",
+  auto:function(d){
+    var cp = fraction(d.creator_percent);
+    if(cp===null) return {note:"الخدمة مارجّعتش نسبة المنشئ، فالسؤال ده محتاج تتأكد منه بنفسك."};
+    return {answer: cp<0.05 ? "yes" : "no", ev:"creator_percent = "+String(d.creator_percent),
+      calc:"حصة المنشئ: "+fmtPct(cp)+" من المعروض."};
+  }},
+
+{ id:"owner_percent", g:"dist", sev:"mid",
+  title:"حصة محفظة المالك أقل من 5%",
+  why:"محفظة المالك لو معاها نسبة كبيرة، بتبقى قنبلة موقوتة على السعر.",
+  how:"شوف عنوان المالك (owner) ورصيده على المستكشف.",
+  auto:function(d){
+    var op = fraction(d.owner_percent);
+    if(op===null) return {note:"الخدمة مارجّعتش نسبة المالك، فالسؤال ده محتاج تتأكد منه بنفسك."};
+    return {answer: op<0.05 ? "yes" : "no", ev:"owner_percent = "+String(d.owner_percent),
+      calc:"حصة محفظة المالك: "+fmtPct(op)+" من المعروض."};
+  }},
+
+{ id:"issuer_licensed", g:"issuer", sev:"critical", rwa:true,
+  title:"الجهة المُصدرة معلنة بالاسم وبترخيص من جهة رقابية",
+  why:"الأصل المرمّز قيمته في الورق والقانون مش في الكود. لو المُصدر مش معروف أو مش مرخّص، مفيش جهة مسؤولة تقدر تطالبها بحقك.",
+  how:"اطلب الاسم القانوني للشركة ورقم الترخيص والجهة اللي رخّصتها، وتأكد من سجل الجهة الرقابية بنفسك، مش من موقع الشركة بس.",
+  auto:null},
+
+{ id:"redemption_right", g:"issuer", sev:"critical", rwa:true,
+  title:"حق الاسترداد (تستلم الأصل الحقيقي أو قيمته) مكتوب في عقد ملزم",
+  why:"من غير نص ملزم، مالكش حق قانوني تطلب الأصل الحقيقي. التوكن يبقى مجرد رقم على شاشة.",
+  how:"اطلب نسخة من عقد الإصدار، ودور على بند الاسترداد: مين ينفّذه، الشروط، المدة، وجهة فض النزاع.",
+  auto:null},
+
+{ id:"custodian_disclosed", g:"issuer", sev:"high", rwa:true,
+  title:"أمين الحفظ (Custodian) معلن ومستقل عن المُصدر",
+  why:"لو اللي بيحفظ الأصل هو نفس اللي بيصدر التوكن، مفيش رقابة مستقلة على إن الأصل موجود فعلاً.",
+  how:"شوف اسم أمين الحفظ في نشرة الإصدار، ودور على ترخيصه وتقاريره الدورية.",
+  auto:null}
+);
+
+/* danger wording, used only where a failed check is listed as a risk */
+var RISK = {
+  is_open_source:"الكود المصدري مش منشور ومش متاح للمراجعة",
+  is_honeypot:"التوكن مصيدة بيع: تقدر تشتري ومش تقدر تبيع",
+  owner_change_balance:"المالك يقدر يغيّر أرصدة حاملي التوكن",
+  hidden_owner:"فيه مالك خفي للعقد",
+  can_take_back_ownership:"المالك يقدر يرجّع الملكية بعد التنازل",
+  selfdestruct:"العقد فيه وظيفة تدمير ذاتي",
+  cannot_buy:"العقد بيمنع الشراء",
+  is_mintable:"الخدمة رصدت إمكانية سك توكنات جديدة",
+  transfer_pausable:"المالك يقدر يوقف التحويلات",
+  is_blacklisted:"العقد فيه قائمة سوداء",
+  slippage_modifiable:"نسبة الانزلاق (الضريبة) قابلة للتعديل بعد الشراء",
+  personal_slippage_modifiable:"فيه ضريبة شخصية قابلة للتعديل لعنوانك",
+  trading_cooldown:"فيه فترة تبريد قسرية على التداول",
+  external_call:"فيه استدعاء لعقد خارجي في الوظائف الأساسية",
+  is_proxy:"الخدمة رصدت عقد proxy؛ راجع صلاحيات الترقية",
+  is_whitelisted:"التداول محتاج قائمة بيضاء",
+  anti_whale_modifiable:"حدود الحيتان قابلة للتعديل",
+  honeypot_with_same_creator:"نفس المنشئ عمل توكنات مصيدة قبل كده",
+  taxes:"الضريبة على الشراء أو البيع أعلى من الحد المختار",
+  is_in_dex:"التوكن مش متاح للتداول في DEX",
+  holder_count:"عدد الحاملين أقل من 500",
+  top10:"الحصة غير المقفولة لأكبر 10 محافظ أكثر من 50%",
+  creator_percent:"حصة المنشئ 5% أو أكثر",
+  owner_percent:"حصة محفظة المالك 5% أو أكثر",
+  issuer_licensed:"المُصدر مش معلن بالاسم أو مش مرخّص",
+  redemption_right:"حق الاسترداد مش موثّق في عقد ملزم",
+  custodian_disclosed:"أمين الحفظ مش معلن أو مش مستقل"
+};
+
+/* ---------- state ---------- */
+var storedTaxThreshold = null;
+try { storedTaxThreshold = Number(localStorage.getItem("kashshaaf.taxThreshold")); } catch(e) {}
+if([5,10,15,25].indexOf(storedTaxThreshold) < 0) storedTaxThreshold = 5;
+var state = { mode:"token", data:null, scanned:null, answers:{}, onlyUnv:false, taxThreshold:storedTaxThreshold };
+var API = "https://api.gopluslabs.io/api/v1/token_security/";
+var CHAIN_NAMES = {"1":"إيثيريوم (Ethereum)","56":"BNB Smart Chain (BSC)","137":"بوليجون (Polygon)","42161":"أربيتروم (Arbitrum)","10":"أوبتيميزم (Optimism)","8453":"بيس (Base)"};
+
+function $(id){ return document.getElementById(id); }
+function applicable(c){ return c.rwa ? state.mode==="rwa" : true; }
+function getCheck(id){ for(var i=0;i<CHECKS.length;i++) if(CHECKS[i].id===id) return CHECKS[i]; return null; }
+function checkTitle(c){ return c.id === "taxes" ? "الضريبة على الشراء والبيع " + state.taxThreshold + "% أو أقل" : c.title; }
+function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+
+/* ---------- build checks ---------- */
+function buildCheck(c){
+  var sev = SEV[c.sev];
+  var el = document.createElement("article");
+  el.className = "chk";
+  el.id = "chk-" + c.id;
+  el.setAttribute("data-id", c.id);
+  el.innerHTML =
+    '<div class="chk-head"><h3></h3><span class="sev ' + sev.cls + '">' + sev.label + '</span></div>' +
+    '<p class="ev hidden"></p>' +
+    '<p class="calc hidden"></p>' +
+    '<div class="ans" role="radiogroup">' +
+      '<button type="button" class="yes" data-v="yes" aria-checked="false">نعم</button>' +
+      '<button type="button" class="no" data-v="no" aria-checked="false">لا</button>' +
+      '<button type="button" class="unk" data-v="unknown" aria-checked="false">لم أتحقق</button>' +
+    '</div>' +
+    '<div class="tagbox"></div>' +
+    '<details><summary>ليه مهم؟ وإزاي تتحقق بنفسك</summary>' +
+      '<p class="why"></p><p class="how"></p></details>';
+  el.querySelector("h3").textContent = checkTitle(c);
+  el.querySelector(".ans").setAttribute("aria-label", "إجابة السؤال: " + c.title);
+  var w = el.querySelector(".why"); w.innerHTML = "<b>ليه مهم:</b> "; w.appendChild(document.createTextNode(c.why));
+  var h = el.querySelector(".how"); h.innerHTML = "<b>إزاي تتحقق:</b> "; h.appendChild(document.createTextNode(c.how));
+  return el;
+}
+
+function renderChecks(){
+  var host = $("checks");
+  host.innerHTML = "";
+  GROUPS.forEach(function(g){
+    var list = CHECKS.filter(function(c){ return c.g===g.id && applicable(c); });
+    if(!list.length) return;
+    var head = document.createElement("div");
+    head.className = "grp"; head.textContent = g.label;
+    host.appendChild(head);
+    list.forEach(function(c){ host.appendChild(buildCheck(c)); });
+  });
+  CHECKS.forEach(function(c){ if(applicable(c)) paintCheck(c); });
+}
+
+function paintCheck(c){
+  var el = $("chk-" + c.id);
+  if(!el) return;
+  var a = state.answers[c.id] || {value:"unknown"};
+  var v = a.value || "unknown";
+  var btns = el.querySelectorAll(".ans button");
+  for(var i=0;i<btns.length;i++) btns[i].setAttribute("aria-checked", btns[i].getAttribute("data-v")===v ? "true" : "false");
+  el.classList.toggle("answered-yes", v==="yes");
+  el.classList.toggle("answered-no", v==="no");
+
+  var evEl = el.querySelector(".ev");
+  if(c.auto===null){
+    evEl.classList.remove("hidden");
+    evEl.textContent = "بيانات الخدمة مش بتغطي السؤال ده. الإجابة منك إنت، من أوراق المُصدر.";
+  } else if(a.ev){
+    evEl.classList.remove("hidden");
+    evEl.innerHTML = '<span class="evk">القيمة من البيانات:</span> <code dir="ltr"></code>';
+    evEl.querySelector("code").textContent = a.ev;
+  } else if(a.note){
+    evEl.classList.add("hidden");
+  } else {
+    evEl.classList.add("hidden");
+  }
+
+  var calcEl = el.querySelector(".calc");
+  if(a.note){
+    calcEl.classList.remove("hidden");
+    calcEl.classList.add("partial");
+    calcEl.textContent = "البيانات ناقصة: " + a.note;
+  } else if(a.calc){
+    calcEl.classList.remove("hidden");
+    calcEl.classList.remove("partial");
+    calcEl.textContent = a.calc;
+  } else {
+    calcEl.classList.add("hidden");
+  }
+
+  var tag = el.querySelector(".tagbox");
+  if(a.auto && v!=="unknown") tag.innerHTML = '<span class="tagauto">تم التعبئة تلقائياً من البيانات</span>';
+  else if(a.touched) tag.innerHTML = '<span class="tagmanual">إجابتك أنت</span>';
+  else if(a.note) tag.innerHTML = '<span class="tagmanual">البيانات مش كافية، جاوب إنت</span>';
+  else tag.innerHTML = "";
+}
+
+function setAnswer(id, v, isAuto){
+  var a = state.answers[id] || (state.answers[id] = {});
+  a.value = v;
+  a.auto = !!isAuto;
+  if(!isAuto){ a.touched = true; }
+  paintCheck(getCheck(id));
+  renderResult();
+}
+
+/* ---------- auto fill ---------- */
+function applyAuto(){
+  var d = state.data;
+  CHECKS.forEach(function(c){
+    if(!applicable(c) || !c.auto) return;
+    var r;
+    try { r = c.auto(d); } catch(e){ r = {note:"حصلت مشكلة في قراءة بيانات الفحص ده من رد الخدمة."}; }
+    if(!r) return;
+    var a = state.answers[c.id] || (state.answers[c.id] = {});
+    a.ev = r.ev || null;
+    a.calc = r.calc || null;
+    a.note = r.note || null;
+    if(a.touched) return;
+    if(r.answer){ a.value = r.answer; a.auto = true; }
+    else { a.value = "unknown"; a.auto = false; }
+  });
+  CHECKS.forEach(function(c){ if(applicable(c)) paintCheck(c); });
+}
+
+/* ---------- stats + verdict ---------- */
+function stats(){
+  var list = CHECKS.filter(applicable);
+  var out = {total:list.length, yes:0, no:0, unknown:0, fails:{critical:[],high:[],mid:[]}, unv:{critical:[],high:[],mid:[]}};
+  list.forEach(function(c){
+    var a = state.answers[c.id] || {};
+    var v = a.value || "unknown";
+    if(v==="yes") out.yes++;
+    else if(v==="no"){ out.no++; out.fails[c.sev].push({c:c, a:a}); }
+    else { out.unknown++; out.unv[c.sev].push({c:c, a:a}); }
+  });
+  out.answered = out.yes + out.no;
+  return out;
+}
+
+function verdictOf(s){
+  if(s.answered===0) return null;
+  if(s.fails.critical.length) return {cls:"v-red", short:"خطر عالي", title:"خطر عالي: فيه علامات حرجة",
+    sub:"فشل " + s.fails.critical.length + " فحص حرج. الفحوص الحرجة دي مش تفاصيل صغيرة: راجع تفاصيل كل علامة ومصدرها قبل ما تعتمد على النتيجة."};
+  if(s.fails.high.length) return {cls:"v-orange", short:"خطر مرتفع", title:"خطر مرتفع",
+    sub:"فشل " + s.fails.high.length + " فحص مرتفع. مفيش فحص حرج فشل من اللي اتجاوبوا. الفحوص اللي لسه من غير إجابة ممكن تغيّر الحكم."};
+  if(s.fails.mid.length) return {cls:"v-amber", short:"خطر متوسط", title:"خطر متوسط",
+    sub:"فشل " + s.fails.mid.length + " فحص متوسط. مفيش فحص حرج أو مرتفع فشل من اللي اتجاوبوا. الفحوص اللي لسه من غير إجابة ممكن تغيّر الحكم."};
+  if(s.unv.critical.length || s.unv.high.length) return {cls:"v-slate", short:"مش واضح، تحقق ناقص",
+    title:"مش واضح: التحقق ناقص",
+    sub:"كل اللي اتحققنا منه سليم، بس لسه فيه " + (s.unv.critical.length + s.unv.high.length) + " فحص حرج أو مرتفع من غير إجابة. من غيرها مينفعش نقول إن التوكن آمن."};
+  return {cls:"v-green", short:"مفيش علامات خطر", title:"مفيش علامات خطر في اللي اتحققنا منه",
+    sub:"الإجابات المتاحة في الفحوص الحرجة والمرتفعة ما أظهرتش علامات خطر. ده مش ضمان: البيانات بتغطي كود العقد والتوزيع، ومش بتغطي نية الفريق ولا السوق."};
+}
+
+/* ---------- facts ---------- */
+function factsRows(){
+  var d = state.data;
+  if(!d) return [];
+  var rows = [];
+  var hc = num(d.holder_count);
+  rows.push({k:"عدد الحاملين", v: (hc===null||hc<=0) ? "غير متاح" : fmtNum(hc),
+             n: (hc!==null && hc<=0) ? "الخدمة رجّعت صفر، والرقم ده مش متاح للتوكن ده." : null});
+  var bt = fraction(d.buy_tax), st = fraction(d.sell_tax);
+  rows.push({k:"ضريبة الشراء", v: bt===null ? "غير متاح" : fmtPct(bt)});
+  rows.push({k:"ضريبة البيع", v: st===null ? "غير متاح" : fmtPct(st)});
+  var h = holderSummary(d);
+  rows.push({k:"أكبر 10 محافظ", v:h ? fmtPct(h.all) : "غير متاح", wide:false,
+    n:h ? (h.locked>0 ? ("حسب GoPlus: " + fmtPct(h.locked) + " مقفول أو محروق، والباقي " + fmtPct(h.free)) : null) : "بيانات الحصص أو حالة القفل ناقصة."});
+  var cp = fraction(d.creator_percent), op = fraction(d.owner_percent);
+  rows.push({k:"تصنيف الثقة من GoPlus", v:b01(d,"trust_list")==="1" ? "ضمن قائمة GoPlus" : "غير مؤكّد", n:"ده مش ضمان للأمان."});
+  rows.push({k:"حصة المنشئ", v: cp===null ? "غير متاح" : fmtPct(cp), n:null});
+  rows.push({k:"حصة المالك", v: op===null ? "غير متاح" : fmtPct(op), n:null});
+  if(d.owner_address) rows.push({k:"عنوان المالك", v: short(d.owner_address), wide:true, mono:true, full:d.owner_address});
+  if(d.creator_address) rows.push({k:"عنوان المنشئ", v: short(d.creator_address), wide:true, mono:true, full:d.creator_address});
+  return rows;
+}
+
+function renderFacts(){
+  var d = state.data;
+  var card = $("factsCard");
+  if(!d){ card.classList.add("hidden"); $("factsBody").textContent = ""; return; }
+  card.classList.remove("hidden");
+  var html = "";
+  html += '<div class="tokenname">' + esc(d.token_name || "بدون اسم") + ' <span class="muted">(' + esc(d.token_symbol || "؟") + ')</span></div>';
+  html += '<p class="muted" style="margin-bottom:10px">' + esc(CHAIN_NAMES[String(state.scanned.chain)] || state.scanned.chain) +
+          ' · <span dir="ltr">' + esc(short(state.scanned.addr)) + '</span></p>';
+  html += '<div class="facts-grid">';
+  factsRows().forEach(function(r){
+    html += '<div class="fact' + (r.wide ? " wide" : "") + '">' +
+            '<div class="k">' + esc(r.k) + '</div>' +
+            '<div class="v"' + (r.mono ? ' dir="ltr" style="text-align:left"' : '') + '>' + esc(r.v) + '</div>' +
+            (r.n ? '<div class="n">' + esc(r.n) + '</div>' : '') + '</div>';
+  });
+  html += '</div>';
+  var hs = Array.isArray(d.holders) ? d.holders.slice(0,5).filter(function(h){ return h && typeof h==="object"; }) : [];
+  if(hs.length){
+    html += '<details><summary>أكبر المحافظ (أول 5)</summary><ul class="unv" style="margin-top:8px">';
+    hs.forEach(function(h){
+      html += '<li><span dir="ltr">' + esc(short(h.address)) + '</span> · ' + esc(fmtPct(num(h.percent)) || "؟") +
+              (Number(h.is_locked)===1 ? ' <b>(مقفول/محروق)</b>' : '') +
+              (Number(h.is_contract)===1 ? ' <span class="muted">(عقد)</span>' : '') + '</li>';
+    });
+    html += '</ul></details>';
+  }
+  html += '<p class="muted" style="margin-top:10px">وقت الفحص: ' + esc(state.scanned.at) + ' · المصدر: GoPlus Token Security API</p>';
+  $("factsBody").innerHTML = html;
+}
+
+/* ---------- result ---------- */
+function updateBar(v){
+  var bar = $("bar");
+  if(!v){ bar.classList.add("hidden"); document.body.classList.remove("hasbar"); return; }
+  bar.classList.remove("hidden"); document.body.classList.add("hasbar");
+  $("barText").textContent = "الحكم: " + v.short;
+}
+
+function renderResult(){
+  var s = stats(), v = verdictOf(s), host = $("resultBody");
+  if(!v){
+    host.innerHTML = '<p class="muted">لسه مفيش إجابات. اعمل فحص تلقائي أو جاوب على الفحوص فوق، والنتيجة هتظهر هنا.</p>';
+    updateBar(null);
+    applyFilter();
+    return;
+  }
+  var cover = Math.round((s.answered / s.total) * 100);
+  var html = "";
+  var verdictSub = v.sub + " فحص الضريبة استخدم حد أقصى قدره " + state.taxThreshold + "% للشراء والبيع.";
+  html += '<div class="verdict ' + v.cls + '"><div class="v-title">' + esc(v.title) + '</div><div class="v-sub">' + esc(verdictSub) + '</div></div>';
+  html += '<div class="coverline"><span>اتحققنا من ' + s.answered + ' من ' + s.total + ' فحص</span><span>' + cover + '%</span></div>';
+  html += '<div class="meter"><i style="width:' + cover + '%"></i></div>';
+  if(!state.data) html += '<p class="muted">مفيش فحص تلقائي في الجلسة دي، فالنتيجة مبنية على إجاباتك بس.</p>';
+
+  var failList = s.fails.critical.concat(s.fails.high, s.fails.mid);
+  if(failList.length){
+    html += '<h3 style="margin:6px 0 10px">علامات الخطر (' + failList.length + ')</h3><ul class="flags">';
+    failList.forEach(function(f){
+      html += '<li><span class="sev ' + SEV[f.c.sev].cls + '">' + SEV[f.c.sev].label + '</span>' +
+              '<div class="ft">' + esc(f.c.id === "taxes" ? "الضريبة على الشراء أو البيع أعلى من " + state.taxThreshold + "%" : (RISK[f.c.id] || f.c.title)) + '</div>' +
+              (f.a.ev ? '<div class="fe" dir="ltr" style="text-align:right">' + esc(f.a.ev) + '</div>' : '') +
+              (f.a.calc ? '<div class="fe">' + esc(f.a.calc) + '</div>' : '') + '</li>';
+    });
+    html += '</ul>';
+  } else {
+    html += '<p class="muted">مفيش فحص فاشل لحد الآن.</p>';
+  }
+
+  var unvList = s.unv.critical.concat(s.unv.high, s.unv.mid);
+  if(unvList.length){
+    html += '<h3 style="margin:16px 0 10px">فحوص لسه محتاجة تأكيد (' + unvList.length + ')</h3><ul class="unv">';
+    unvList.forEach(function(f){
+      html += '<li><span class="sev ' + SEV[f.c.sev].cls + '">' + SEV[f.c.sev].label + '</span> ' + esc(checkTitle(f.c)) + '</li>';
+    });
+    html += '</ul>';
+  }
+
+  html += '<h3 style="margin:16px 0 6px">تقرير جاهز للنسخ</h3>';
+  html += '<button type="button" class="btn" id="copyBtn">انسخ التقرير</button>';
+  html += '<div class="status ok hidden" id="copyMsg"></div>';
+  html += '<pre class="report" id="reportText">' + esc(buildReport(s, v)) + '</pre>';
+  host.innerHTML = html;
+  updateBar(v);
+  applyFilter();
+}
+
+function applyFilter(){
+  var btn = $("onlyUnv");
+  if(!btn) return;
+  var s = stats();
+  btn.classList.toggle("hidden", s.answered === 0);
+  btn.textContent = (state.onlyUnv ? "اعرض كل الفحوص" : "اعرض اللي لسه محتاج إجابة بس") + " (" + s.unknown + ")";
+  btn.setAttribute("aria-pressed", state.onlyUnv ? "true" : "false");
+  var host = $("checks");
+  var kids = host.children, i, j, a, v, any;
+  for(i=0;i<kids.length;i++){
+    if(kids[i].className && String(kids[i].className).indexOf("chk") === 0){
+      a = state.answers[kids[i].getAttribute("data-id")] || {};
+      v = a.value || "unknown";
+      kids[i].style.display = (!state.onlyUnv || v === "unknown") ? "" : "none";
+    }
+  }
+  for(i=0;i<kids.length;i++){
+    if(kids[i].className === "grp"){
+      any = false; j = i + 1;
+      while(j < kids.length && kids[j].className !== "grp"){
+        if(kids[j].style.display !== "none") any = true;
+        j++;
+      }
+      kids[i].style.display = any ? "" : "none";
+    }
+  }
+}
+
+function buildReport(s, v){
+  var L = [];
+  L.push("كشّاف · تقرير فحص");
+  L.push((state.scanned ? "وقت جلب البيانات (UTC): " : "وقت التقرير (UTC): ") + (state.scanned ? state.scanned.at : new Date().toISOString()));
+  L.push("النطاق: " + (state.mode === "rwa" ? "أصل حقيقي مرمّز" : "عملة أو توكن"));
+  if(state.scanned){
+    L.push("الشبكة: " + (CHAIN_NAMES[String(state.scanned.chain)] || state.scanned.chain) + " (chainId " + state.scanned.chain + ")");
+    L.push("العقد: " + state.scanned.addr);
+    if(state.data){
+      L.push("التوكن: " + (state.data.token_name || "غير معروف") + " (" + (state.data.token_symbol || "؟") + ")");
+      factsRows().forEach(function(r){
+        L.push("- " + r.k + ": " + (r.full || r.v) + (r.n ? " (" + r.n + ")" : ""));
+      });
+    }
+  } else {
+    L.push("مفيش فحص تلقائي في الجلسة دي، التقرير من إجاباتك بس.");
+  }
+  L.push("");
+  L.push("الحكم: " + v.title);
+  L.push(v.sub + " فحص الضريبة استخدم حد أقصى قدره " + state.taxThreshold + "% للشراء والبيع.");
+  L.push("حد الضريبة المعتمد في هذا التقرير: " + state.taxThreshold + "% للشراء والبيع.");
+  L.push("اتحققنا من " + s.answered + " من " + s.total + " فحص.");
+  var failList = s.fails.critical.concat(s.fails.high, s.fails.mid);
+  if(failList.length){
+    L.push("");
+    L.push("علامات الخطر (" + failList.length + "):");
+    failList.forEach(function(f){
+      L.push("- [" + SEV[f.c.sev].label + "] " + (f.c.id === "taxes" ? "الضريبة على الشراء أو البيع أعلى من " + state.taxThreshold + "%" : (RISK[f.c.id] || f.c.title)) + (f.a.ev ? " · " + f.a.ev : "") + (f.a.calc ? " · " + f.a.calc : ""));
+    });
+  }
+  var unvList = s.unv.critical.concat(s.unv.high, s.unv.mid);
+  if(unvList.length){
+    L.push("");
+    L.push("فحوص لسه محتاجة تأكيد (" + unvList.length + "):");
+    unvList.forEach(function(f){ L.push("- [" + SEV[f.c.sev].label + "] " + checkTitle(f.c)); });
+  }
+  L.push("");
+  if(state.scanned){
+    L.push("المصدر: GoPlus Token Security API · " + API + state.scanned.chain + "?contract_addresses=" + state.scanned.addr);
+  } else {
+    L.push("المصدر: إجابات المستخدم على قائمة الفحوص.");
+  }
+  L.push("ملاحظة: ده تقرير معلومات عامة، مش نصيحة استثمارية ولا ضمان لسلامة التوكن.");
+  return L.join("\n");
+}
+
+/* ---------- copy ---------- */
+function copyReport(){
+  var pre = $("reportText");
+  var txt = pre ? pre.textContent : "";
+  var msg = $("copyMsg");
+  function done(ok){
+    if(!msg) return;
+    msg.classList.remove("hidden");
+    msg.innerHTML = ok
+      ? "تم النسخ. تقدر تلصقه في واتساب أو في الملاحظات."
+      : "النسخ التلقائي مش شغال في المتصفح ده. اضغط مطوّل على نص التقرير تحت، اختار «تحديد الكل» وبعدها «نسخ».";
+  }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(function(){ done(true); }, function(){ fallback(); });
+  } else { fallback(); }
+  function fallback(){
+    try{
+      var ta = document.createElement("textarea");
+      ta.value = txt; ta.setAttribute("readonly","");
+      ta.style.position = "fixed"; ta.style.top = "-2000px";
+      document.body.appendChild(ta); ta.select();
+      var ok = document.execCommand("copy");
+      document.body.removeChild(ta); done(!!ok);
+    }catch(e){ done(false); }
+  }
+}
+
+/* ---------- scan ---------- */
+function setStatus(kind, html){
+  var el = $("status");
+  el.className = "status " + kind;
+  el.innerHTML = html;
+  el.classList.remove("hidden");
+}
+
+var pending = null;
+function resetScan(){
+  state.data = null;
+  state.scanned = null;
+  state.answers = {};
+  state.onlyUnv = false;
+  renderFacts();
+  CHECKS.forEach(function(c){ if(applicable(c)) paintCheck(c); });
+  renderResult();
+}
+function stopPending(job){
+  if(pending !== job) return;
+  pending = null;
+  clearTimeout(job.timer);
+  $("scanBtn").disabled = false;
+  $("scanBtn").textContent = "افحص الآن";
+}
+function targetEdited(){
+  var target = pending || state.scanned;
+  if(!target || (target.chain===$("chain").value && target.addr===$("addr").value.trim().toLowerCase())) return;
+  if(pending){
+    var job = pending;
+    stopPending(job);
+    if(job.ctrl) job.ctrl.abort();
+  }
+  resetScan();
+  setStatus("warn", "العنوان أو الشبكة اتغيّروا. اضغط «افحص الآن» لعرض نتيجة جديدة.");
+}
+function doScan(){
+  if(pending) return;
+  var addrEl = $("addr"), addr = (addrEl.value || "").trim();
+  var chain = $("chain").value;
+  var btn = $("scanBtn");
+  resetScan();
+  if(!/^0x[0-9a-f]{40}$/i.test(addr)){
+    addrEl.setAttribute("aria-invalid", "true");
+    setStatus("err", "<b>العنوان مش صح.</b><br>الصق عنوان العقد: <span dir=\"ltr\">0x</span> وبعدها 40 حرف أو رقم من 0–9 وA–F.");
+    return;
+  }
+  addrEl.removeAttribute("aria-invalid");
+  var key = addr.toLowerCase();
+  addrEl.value = key;
+  if(navigator.onLine === false){
+    setStatus("err", "<b>مفيش إنترنت.</b><br>وصّل النت وجرّب تاني. الفحوص اليدوية تحت شغالة.");
+    return;
+  }
+  var url = API + chain + "?contract_addresses=" + key;
+  var job = {chain:chain, addr:key, ctrl:typeof AbortController !== "undefined" ? new AbortController() : null};
+  pending = job;
+  btn.disabled = true; btn.textContent = "بيجيب البيانات...";
+  setStatus("load", "بنكلم خدمة الفحص (GoPlus)... لحظات.");
+  job.timer = setTimeout(function(){
+    if(pending !== job) return;
+    stopPending(job);
+    if(job.ctrl) job.ctrl.abort();
+    setStatus("err", "<b>الخدمة اتأخرت في الرد.</b><br>جرّب تاني بعد شوية. الفحوص اليدوية تحت شغالة عادي.");
+  }, 25000);
+  var options = {cache:"no-store", credentials:"omit"};
+  if(job.ctrl) options.signal = job.ctrl.signal;
+  Promise.resolve().then(function(){ return fetch(url, options); }).then(function(res){
+    if(!res.ok) throw {kind:"http", status:res.status};
+    return res.json().catch(function(){ throw {kind:"format"}; });
+  }).then(function(json){
+    if(pending !== job) return;
+    if(!json || typeof json!=="object" || Array.isArray(json) || json.code===undefined) throw {kind:"format"};
+    if(String(json.code)==="4029" || String(json.code)==="429") throw {kind:"rate"};
+    if(String(json.code)!=="1") throw {kind:"api", code:String(json.code).slice(0,40)};
+    var results = json.result;
+    if(!results || typeof results!=="object" || Array.isArray(results)) throw {kind:"format"};
+    var matched = Object.keys(results).find(function(k){ return k.toLowerCase()===key; });
+    var data = matched ? results[matched] : null;
+    if(!data || (typeof data==="object" && !Object.keys(data).length)){
+      stopPending(job);
+      setStatus("err", "<b>الخدمة مفيش عندها بيانات للعقد ده على الشبكة المختارة.</b><br>اتأكد من الشبكة والعنوان. لو التوكن جديد، ممكن GoPlus لسه ما فهرستهوش. الفحوص اليدوية تحت شغالة.");
+      return;
+    }
+    if(typeof data!=="object" || Array.isArray(data)) throw {kind:"format"};
+    state.data = data;
+    state.scanned = {chain:chain, addr:key, at:new Date().toISOString()};
+    applyAuto();
+    renderFacts();
+    renderResult();
+    var autoCount = Object.keys(state.answers).filter(function(id){ return state.answers[id].auto; }).length;
+    var s = stats();
+    var limitations = [];
+    if(!holderSummary(data)) limitations.push("بيانات أكبر المحافظ ناقصة");
+    if(fraction(data.buy_tax)===null || fraction(data.sell_tax)===null) limitations.push("بيانات ضريبة الشراء أو البيع ناقصة");
+    stopPending(job);
+    setStatus("ok", "<b>الفحص خلص.</b><br>عبّينا <b>" + autoCount + "</b> فحص من بيانات الخدمة. وفضل <b>" + s.unknown + "</b> فحص محتاج تأكيد منك." +
+      (limitations.length ? "<br><b>تنبيه:</b> " + limitations.join("، و") + "." : "") + " شوف «بطاقة الحقائق» و«النتيجة» تحت.");
+  }).catch(function(err){
+    if(pending !== job) return;
+    stopPending(job);
+    resetScan();
+    if(err && (err.kind === "rate" || (err.kind === "http" && err.status===429))){
+      setStatus("err", "<b>طلبات الفحص كتيرة دلوقتي.</b><br>استنى دقيقة قبل ما تجرّب تاني. الفحوص اليدوية تحت شغالة.");
+      return;
+    }
+    if(err && err.kind === "http"){
+      setStatus("err", "<b>خدمة الفحص ردّت بخطأ (HTTP " + err.status + ").</b><br>جرّب تاني بعد شوية.");
+      return;
+    }
+    if(err && err.kind === "api"){
+      setStatus("err", "<b>خدمة الفحص رجّعت رسالة خطأ.</b><br>كود الخدمة: <span dir=\"ltr\">"+esc(err.code)+"</span>. جرّب تاني بعد شوية.");
+      return;
+    }
+    if(err && err.kind === "format"){
+      setStatus("err", "<b>رد خدمة الفحص مش بالشكل المتوقع.</b><br>جرّب تاني بعد شوية. الفحوص اليدوية تحت شغالة.");
+      return;
+    }
+    setStatus("err", "<b>مقدرناش نتصل بخدمة الفحص.</b><br>اتأكد من النت وجرّب تاني. لو فاتح الملف من معاينة تطبيق، افتحه في Chrome أو Safari. الفحوص اليدوية تحت شغالة.");
+  });
+}
+
+/* ---------- mode + events ---------- */
+function setMode(m){
+  state.mode = m;
+  $("modeToken").setAttribute("aria-selected", m === "token" ? "true" : "false");
+  $("modeRwa").setAttribute("aria-selected", m === "rwa" ? "true" : "false");
+  $("modeNote").textContent = (m === "rwa")
+    ? "نفس فحوص التوكن، وبيزيد عليها ٣ فحوص عن المُصدر والترخيص وحق الاسترداد وأمين الحفظ. دي الخدمة مش بتعرف تجاوبها، فبتجاوبها إنت من أوراق المُصدر."
+    : "فحص كود العقد، والتحكم، والتداول، والتوزيع.";
+  $("rwaNote").classList.toggle("hidden", m !== "rwa");
+  renderChecks();
+  renderResult();
+}
+
+$("taxThreshold").value = String(state.taxThreshold);
+$("taxThreshold").addEventListener("change", function(){
+  var chosen = Number(this.value);
+  if([5,10,15,25].indexOf(chosen) < 0) chosen = 5;
+  state.taxThreshold = chosen;
+  try { localStorage.setItem("kashshaaf.taxThreshold", String(chosen)); } catch(e) {}
+  if(state.data){
+    var tax = getCheck("taxes"), a = state.answers.taxes || (state.answers.taxes = {});
+    if(!a.touched){ var r = tax.auto(state.data); a.ev = r.ev || null; a.calc = r.calc || null; a.note = r.note || null; a.value = r.answer || "unknown"; a.auto = !!r.answer; }
+  }
+  renderChecks(); renderResult();
+});
+$("modeToken").addEventListener("click", function(){ setMode("token"); });
+$("modeRwa").addEventListener("click", function(){ setMode("rwa"); });
+$("scanBtn").addEventListener("click", doScan);
+$("addr").addEventListener("input", function(){ this.removeAttribute("aria-invalid"); targetEdited(); });
+$("chain").addEventListener("change", targetEdited);
+$("addr").addEventListener("keydown", function(e){ if(e.key === "Enter"){ e.preventDefault(); doScan(); } });
+$("barBtn").addEventListener("click", function(){
+  var r = $("resultCard");
+  if(r && r.scrollIntoView) r.scrollIntoView({behavior:"smooth", block:"start"});
+});
+$("onlyUnv").addEventListener("click", function(){
+  state.onlyUnv = !state.onlyUnv;
+  applyFilter();
+});
+$("checks").addEventListener("click", function(e){
+  var b = e.target;
+  while(b && b !== this && !(b.tagName === "BUTTON" && b.parentNode && b.parentNode.className === "ans")) b = b.parentNode;
+  if(!b || b === this || b.tagName !== "BUTTON") return;
+  var card = b;
+  while(card && !(card.className && String(card.className).indexOf("chk") === 0)) card = card.parentNode;
+  if(!card || !card.dataset || !card.dataset.id) return;
+  setAnswer(card.dataset.id, b.getAttribute("data-v"), false);
+});
+$("resultBody").addEventListener("click", function(e){
+  var t = e.target;
+  if(t && t.id === "copyBtn") copyReport();
+});
+
+window.Kashshaaf = {state: state, stats: stats, verdict: verdictOf, scan: doScan, setMode: setMode, applyAuto:applyAuto, renderResult:renderResult, buildReport:buildReport, checks:CHECKS};
+
+setMode("token");
+})();
+</script>
 </body>
 </html>
