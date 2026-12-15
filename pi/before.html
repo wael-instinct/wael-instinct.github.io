@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#0b57d0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%230b57d0%27/%3E%3Ccircle cx=%2729%27 cy=%2728%27 r=%2713%27 fill=%27none%27 stroke=%27white%27 stroke-width=%275%27/%3E%3Cpath d=%27M39 38l11 11%27 stroke=%27white%27 stroke-width=%275%27 stroke-linecap=%27round%27/%3E%3C/svg%3E">
+<title>قبل ما تدوس · أدوات أمان باي</title>
+<style>
+:root{
+  --bg:#eef1f5; --card:#ffffff; --ink:#0f1418; --ink2:#39434f; --line:#cdd5df;
+  --accent:#0b57d0; --accent-soft:#e8f0fe;
+  --red:#a3231c; --red-soft:#fdecea; --orange:#9a4b06; --orange-soft:#fff2e2;
+  --amber:#6b5300; --amber-soft:#fff9e0; --green:#14532d; --green-soft:#e6f4ea;
+  --slate:#28313c; --slate-soft:#e9edf2;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:"SF Arabic","Geeza Pro","Noto Naskh Arabic","Noto Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif;
+  font-size:19px; line-height:1.75;
+}
+img,svg{max-width:100%}
+.wrap{max-width:660px;margin:0 auto;padding:0 12px 28px}
+header{background:linear-gradient(180deg,#0b57d0,#0a49b0);color:#fff;padding:16px 12px 14px;text-align:center}
+.brand{font-size:26px;font-weight:800;letter-spacing:.3px}
+.sub{font-size:16px;opacity:.95;line-height:1.45;margin-top:2px}
+nav.tabs{display:flex;flex-wrap:wrap;gap:7px;padding:10px 12px;background:#fff;border-bottom:1px solid var(--line)}
+nav.tabs a{flex:0 0 auto;min-height:44px;display:flex;align-items:center;padding:5px 11px;border-radius:999px;border:2px solid var(--line);color:var(--ink2);text-decoration:none;font-size:15.5px;font-weight:700;background:#fff}
+nav.tabs a[aria-current="page"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0;box-shadow:0 1px 2px rgba(16,24,40,.05)}
+h2{font-size:21px;margin:0 0 10px;line-height:1.4}
+h3{font-size:18.5px;margin:0 0 6px;line-height:1.45}
+p{margin:0 0 10px}
+.muted{color:var(--ink2);font-size:16.5px}
+.small{font-size:15.5px}
+.btn{display:block;width:100%;min-height:60px;border-radius:14px;border:2px solid var(--accent);background:var(--accent);color:#fff;font-family:inherit;font-size:20px;font-weight:800;margin-top:12px}
+.btn[disabled]{opacity:.55}
+.btn2{display:block;width:100%;min-height:52px;border-radius:14px;border:2px solid var(--line);background:#fff;color:var(--ink2);font-family:inherit;font-size:17px;font-weight:700;margin-top:10px}
+.btn:active,.btn2:active{transform:translateY(1px)}
+button:focus-visible,a:focus-visible{outline:3px solid #7aa7ff;outline-offset:2px}
+.q{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;margin:12px 0;box-shadow:0 1px 2px rgba(16,24,40,.05)}
+.q.miss{border-color:#e9a9a3;background:#fffafa}
+.q p.qt{font-size:18.5px;font-weight:700;margin:0 0 10px;line-height:1.55}
+.q .num{display:inline-block;background:var(--slate-soft);border:1px solid #c3ccd6;color:var(--slate);border-radius:999px;font-size:14.5px;font-weight:800;padding:1px 10px;margin:0 0 8px}
+.opts{display:grid;gap:8px}
+.opts button{min-height:58px;border-radius:12px;border:2px solid var(--line);background:#fff;font-family:inherit;font-size:17.5px;color:var(--ink2);padding:8px 12px;text-align:right;line-height:1.5}
+.opts button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+.verdict{border-radius:16px;padding:16px;margin:12px 0;border:2px solid var(--line);background:#fff}
+.verdict.ok{background:var(--green-soft);border-color:#9ecfae;color:#0f3d22}
+.verdict.warn{background:var(--amber-soft);border-color:#e8d48a;color:#4d3b00}
+.verdict.bad{background:var(--red-soft);border-color:#e9a9a3;color:#6b1310}
+.verdict .vt{font-size:23px;font-weight:800;line-height:1.35;margin:0 0 6px}
+.verdict .vs{font-size:17px;margin:0 0 8px}
+ul.plain{margin:6px 0 0;padding:0 18px 0 0}
+ul.plain li{margin:0 0 8px;font-size:16.5px}
+.kv{font-size:15.5px;color:var(--ink2);margin:6px 0 0}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;direction:ltr;display:inline-block;background:#f1f4f8;border:1px solid var(--line);border-radius:6px;padding:1px 6px;overflow-wrap:anywhere}
+a{color:var(--accent)}
+.srcs{font-size:15px;color:var(--ink2);margin-top:8px;line-height:1.9}
+.hidden{display:none}
+footer.site{text-align:center;font-size:15px;color:var(--ink2);padding:6px 12px 26px;line-height:1.8}
+.why{font-size:15.5px;color:var(--ink2);background:#f7f9fc;border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:8px 0 0}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">قبل ما تدوس</div>
+  <div class="sub">خمس أسئلة قبل ما تفتح تطبيق أو تدفع باي</div>
+</header>
+<nav class="tabs">
+  <a href="./">الأدوات</a>
+  <a href="links.html">فاحص الروابط</a>
+  <a href="apps.html">دليل التطبيقات</a>
+  <a href="before.html" aria-current="page">قبل ما تدوس</a>
+  <a href="../">كشّاف</a>
+</nav>
+<div class="wrap">
+
+  <div class="card">
+    <h2>خمس أسئلة</h2>
+    <p class="muted" id="intro">بنجيب الأسئلة…</p>
+    <p class="muted small">الإجابات بتتحسب على جهازك. مفيش حاجة بتتبعت لأي مكان، ومفيش خانة تكتب فيها عبارة سرية.</p>
+  </div>
+
+  <div id="quiz"></div>
+
+  <div id="missNote"></div>
+  <button class="btn" id="calc" type="button" disabled>شوف النتيجة</button>
+  <button class="btn2" id="reset" type="button">ابدأ من الأول</button>
+
+  <div id="result"></div>
+</div>
+
+<footer class="site">
+  أدوات أمان باي — مبنية لمستخدمي باي بالعربي.<br>
+  مؤشرات، مش ضمان.
+</footer>
+
+<script>
+(function(){
+"use strict";
+var DATA_URL = "data/pi-data.json";
+var D = null, SRC = {}, QS = [], ANSWERS = {}, VERDICTS = [], lastReport = "";
+
+function $(id){ return document.getElementById(id); }
+function esc(s){
+  return String(s == null ? "" : s)
+    .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
+    .replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+}
+function loadData(cb){
+  var done = false;
+  function fin(e, d){ if(done) return; done = true; cb(e, d); }
+  try{
+    var x = new XMLHttpRequest();
+    x.open("GET", DATA_URL + "?v=" + Date.now(), true);
+    x.onreadystatechange = function(){
+      if(x.readyState !== 4) return;
+      if(x.status >= 200 && x.status < 300){
+        var d = null;
+        try { d = JSON.parse(x.responseText); } catch(e){ fin(e); return; }
+        fin(null, d);
+      } else fin(new Error("HTTP " + x.status));
+    };
+    x.send();
+  }catch(e){ fin(e); }
+}
+function renderQuiz(){
+  var html = "", i, j, q;
+  for(i = 0; i < QS.length; i++){
+    q = QS[i];
+    html += '<div class="q" id="q-' + esc(q.id) + '">';
+    html += '<span class="num">سؤال ' + (i+1) + ' من ' + QS.length + '</span>';
+    html += '<p class="qt">' + esc(q.q) + '</p>';
+    html += '<div class="opts">';
+    for(j = 0; j < q.options.length; j++){
+      html += '<button type="button" data-q="' + esc(q.id) + '" data-i="' + j + '" aria-pressed="false">' + esc(q.options[j].t) + '</button>';
+    }
+    html += '</div></div>';
+  }
+  $("quiz").innerHTML = html;
+}
+function onPick(qid, idx){
+  ANSWERS[qid] = idx;
+  var nodes = document.querySelectorAll('.opts button[data-q="' + qid + '"]'), i, b;
+  for(i = 0; i < nodes.length; i++){
+    b = nodes[i];
+    b.setAttribute("aria-pressed", String(Number(b.getAttribute("data-i")) === idx));
+  }
+  var qEl = $("q-" + qid);
+  if(qEl && qEl.className.indexOf("miss") >= 0) qEl.className = "q";
+  $("missNote").innerHTML = "";
+}
+function answeredAll(){
+  for(var i = 0; i < QS.length; i++){ if(typeof ANSWERS[QS[i].id] !== "number") return false; }
+  return true;
+}
+function pickVerdict(total, strong){
+  for(var i = 0; i < VERDICTS.length; i++){
+    if(total < VERDICTS[i].min) continue;
+    if(VERDICTS[i].needsStrong && !strong) continue;
+    return VERDICTS[i];
+  }
+  return VERDICTS[VERDICTS.length - 1];
+}
+function calc(){
+  var total = 0, i, q, chosen, missing = [], tone;
+  for(i = 0; i < QS.length; i++){
+    q = QS[i];
+    if(typeof ANSWERS[q.id] !== "number"){ missing.push(q.id); continue; }
+    chosen = q.options[ANSWERS[q.id]];
+    total += Number(chosen.w) || 0;
+  }
+  if(missing.length){
+    var names = [], el, k;
+    for(i = 0; i < missing.length; i++){
+      el = $("q-" + missing[i]);
+      if(el) el.className = "q miss";
+      for(k = 0; k < QS.length; k++){ if(QS[k].id === missing[i]) names.push("سؤال " + (k + 1)); }
+    }
+    var mm = (names.length === 1 ? "فاضل سؤال واحد: " : ("فاضل " + names.length + " أسئلة: ")) + names.join(" · ");
+    $("missNote").innerHTML = '<div class="verdict warn"><p class="vs">' + esc(mm) + '</p></div>';
+    return;
+  }
+  $("missNote").innerHTML = "";
+  var strong = (ANSWERS["passphrase"] === 0) || (ANSWERS["walletask"] === 0);
+  var v = pickVerdict(total, strong);
+  tone = v.tone === "bad" ? "bad" : (v.tone === "warn" ? "warn" : "ok");
+  var html = '<div class="verdict ' + tone + '">';
+  html += '<p class="vt">' + esc(v.label) + '</p>';
+  html += '<p class="vs">' + esc(v.text) + '</p>';
+  html += '<p class="kv" style="margin-top:10px"><b>مجموع المؤشرات:</b> ' + total + ' من ' + maxScore() + '. الرقم ده ملخص للإجابات، مش قياس مخاطرة علمي.</p>';
+  html += '</div>';
+
+  html += '<div class="card"><h3>ليه؟</h3>';
+  for(i = 0; i < QS.length; i++){
+    q = QS[i];
+    chosen = q.options[ANSWERS[q.id]];
+    html += '<div class="why"><b>' + esc(q.q) + '</b><br>إجابتك: ' + esc(chosen.t) + ' — وزن المؤشر: ' + (Number(chosen.w) || 0);
+    if(q.why) html += '<br>' + esc(q.why);
+    var ids = q.sourceIds || [], lbl = [], k;
+    for(k = 0; k < ids.length; k++){ if(SRC[ids[k]]) lbl.push('<a href="' + esc(SRC[ids[k]].url) + '" target="_blank" rel="noopener noreferrer">' + esc(SRC[ids[k]].label) + '</a>'); }
+    if(lbl.length) html += '<div class="srcs">المصدر: ' + lbl.join(' · ') + '</div>';
+    html += '</div>';
+  }
+  html += '<p class="kv" style="margin-top:12px"><b>اللي الأداة مش قادرة تعرفه:</b> الخمس أسئلة دي بتغطي أنماط معروفة، مش كل حاجة. الأداة مش بتفتح الموقع ولا التطبيق، ومش بتشوف مين صاحبه ولا إيه اللي هيحصل بعد ما تدوس. لو إجاباتك كلها مطمنة، ده معناه إن مفيش مؤشر خطر في اللي إنت حكيته، مش إن الحاجة اتأكدت.</p>';
+  html += '<button class="btn2" id="copyBtn" type="button">انسخ النتيجة</button></div>';
+  $("result").innerHTML = html;
+  var cb = $("copyBtn");
+  if(cb) cb.addEventListener("click", function(){ copyReport(v, total); });
+  lastReport = buildReport(v, total);
+  if($("result").scrollIntoView) $("result").scrollIntoView();
+}
+function maxScore(){
+  var t = 0, i, j;
+  for(i = 0; i < QS.length; i++){
+    var m = 0;
+    for(j = 0; j < QS[i].options.length; j++) m = Math.max(m, Number(QS[i].options[j].w) || 0);
+    t += m;
+  }
+  return t;
+}
+function buildReport(v, total){
+  var t = "قبل ما تدوس — نتيجة أسئلة أمان محفظة باي\nالنتيجة: " + v.label + "\n" + v.text + "\n";
+  t += "مجموع المؤشرات: " + total + " من " + maxScore() + "\n";
+  for(var i = 0; i < QS.length; i++){
+    var q = QS[i], c = q.options[ANSWERS[q.id]];
+    if(c) t += "- " + q.q + " → " + c.t + "\n";
+  }
+  t += "اللي الأداة مش قادرة تعرفه: الخمس أسئلة بتغطي أنماط معروفة مش كل حاجة، والأداة مش بتفتح الموقع ولا بتشوف مين صاحبه.\n";
+  if(D && D.meta) t += "آخر تحديث للبيانات: " + D.meta.lastUpdatedLabel + "\n";
+  return t;
+}
+function copyReport(){
+  var ta = document.createElement("textarea");
+  ta.value = lastReport;
+  ta.setAttribute("readonly", "readonly");
+  ta.style.position = "fixed";
+  ta.style.top = "-1000px";
+  document.body.appendChild(ta);
+  ta.select();
+  var ok = false;
+  try { ok = document.execCommand("copy"); } catch(e){ ok = false; }
+  document.body.removeChild(ta);
+  var b = $("copyBtn");
+  if(b) b.innerHTML = ok ? "اتنسخت ✓" : "مقدرتش أنسخ، حدد النص بإيدك";
+}
+function reset(){
+  ANSWERS = {};
+  $("result").innerHTML = "";
+  $("missNote").innerHTML = "";
+  renderQuiz();
+  if($("quiz").scrollIntoView) $("quiz").scrollIntoView();
+}
+function boot(){
+  loadData(function(err, data){
+    if(err || !data){
+      $("intro").innerHTML = "مقدرتش أحمّل ملف البيانات، فالأسئلة مش هتظهر صح. اتأكد من الإنترنت وجرب تاني.";
+      $("calc").disabled = true;
+      return;
+    }
+    D = data;
+    var i;
+    for(i = 0; i < (D.sources || []).length; i++) SRC[D.sources[i].id] = D.sources[i];
+    QS = (D.quiz && D.quiz.questions) || [];
+    VERDICTS = (D.quiz && D.quiz.verdicts) || [];
+    $("intro").innerHTML = esc((D.quiz && D.quiz.intro) || "");
+    renderQuiz();
+    $("calc").disabled = false;
+  });
+}
+$("quiz").addEventListener("click", function(e){
+  var t = e.target;
+  while(t && t !== this && t.tagName !== "BUTTON") t = t.parentNode;
+  if(!t || t === this || t.tagName !== "BUTTON") return;
+  if(!t.getAttribute("data-q")) return;
+  onPick(t.getAttribute("data-q"), Number(t.getAttribute("data-i")));
+});
+$("calc").addEventListener("click", calc);
+$("reset").addEventListener("click", reset);
+boot();
+})();
+</script>
+</body>
+</html>

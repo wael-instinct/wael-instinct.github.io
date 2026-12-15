@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#0b57d0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%230b57d0%27/%3E%3Ccircle cx=%2729%27 cy=%2728%27 r=%2713%27 fill=%27none%27 stroke=%27white%27 stroke-width=%275%27/%3E%3Cpath d=%27M39 38l11 11%27 stroke=%27white%27 stroke-width=%275%27 stroke-linecap=%27round%27/%3E%3C/svg%3E">
+<title>دليل تطبيقات باي · أدوات أمان باي</title>
+<style>
+:root{
+  --bg:#eef1f5; --card:#ffffff; --ink:#0f1418; --ink2:#39434f; --line:#cdd5df;
+  --accent:#0b57d0; --accent-soft:#e8f0fe;
+  --red:#a3231c; --red-soft:#fdecea; --orange:#9a4b06; --orange-soft:#fff2e2;
+  --amber:#6b5300; --amber-soft:#fff9e0; --green:#14532d; --green-soft:#e6f4ea;
+  --slate:#28313c; --slate-soft:#e9edf2;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:"SF Arabic","Geeza Pro","Noto Naskh Arabic","Noto Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif;
+  font-size:19px; line-height:1.75;
+}
+img,svg{max-width:100%}
+.wrap{max-width:660px;margin:0 auto;padding:0 12px 28px}
+header{background:linear-gradient(180deg,#0b57d0,#0a49b0);color:#fff;padding:16px 12px 14px;text-align:center}
+.brand{font-size:26px;font-weight:800;letter-spacing:.3px}
+.sub{font-size:16px;opacity:.95;line-height:1.45;margin-top:2px}
+nav.tabs{display:flex;flex-wrap:wrap;gap:7px;padding:10px 12px;background:#fff;border-bottom:1px solid var(--line)}
+nav.tabs a{flex:0 0 auto;min-height:44px;display:flex;align-items:center;padding:5px 11px;border-radius:999px;border:2px solid var(--line);color:var(--ink2);text-decoration:none;font-size:15.5px;font-weight:700;background:#fff}
+nav.tabs a[aria-current="page"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0;box-shadow:0 1px 2px rgba(16,24,40,.05)}
+h2{font-size:21px;margin:0 0 10px;line-height:1.4}
+h3{font-size:19px;margin:0 0 4px;line-height:1.45}
+p{margin:0 0 10px}
+.muted{color:var(--ink2);font-size:16.5px}
+.small{font-size:15.5px}
+input[type=text]{width:100%;min-height:56px;border:2px solid var(--line);border-radius:12px;padding:10px 12px;font-family:inherit;font-size:18px;background:#fff;color:var(--ink)}
+input:focus,button:focus-visible,a:focus-visible{outline:3px solid #7aa7ff;outline-offset:2px}
+.badge{display:inline-block;font-size:14.5px;font-weight:800;padding:3px 10px;border-radius:999px;border:2px solid var(--line);background:#fff;color:var(--ink2);margin:0 0 8px}
+.badge.core{background:var(--accent-soft);border-color:#b9d0f8;color:#0b3f9e}
+.badge.named{background:var(--amber-soft);border-color:#e8d48a;color:#5a4600}
+.badge.unknown{background:var(--slate-soft);border-color:#c3ccd6;color:var(--slate)}
+.flag{background:#fff9e0;border:1px solid #e8d48a;border-radius:10px;padding:8px 10px;margin:8px 0 0;font-size:16px;color:#5a4600}
+.kv{font-size:15.5px;color:var(--ink2);margin:6px 0 0}
+.kv code{font-family:ui-monospace,Menlo,Consolas,monospace;direction:ltr;display:inline-block;background:#f1f4f8;border:1px solid var(--line);border-radius:6px;padding:1px 6px;overflow-wrap:anywhere}
+a{color:var(--accent)}
+.srcs{font-size:15px;color:var(--ink2);margin-top:8px;line-height:1.9}
+.stamp{display:inline-block;background:var(--accent-soft);border:1px solid #b9d0f8;color:#0b3f9e;border-radius:999px;padding:3px 12px;font-size:15px;font-weight:700;margin:4px 0 6px}
+.app{border:1px solid var(--line);border-radius:16px;background:#fff;padding:14px;margin:10px 0;box-shadow:0 1px 2px rgba(16,24,40,.05)}
+.app .what{font-size:17px;margin:0 0 8px}
+.app .note{font-size:15.5px;color:var(--ink2);margin:0}
+.app .go{display:inline-block;min-height:46px;line-height:42px;padding:0 16px;border-radius:12px;border:2px solid var(--accent);background:var(--accent);color:#fff;text-decoration:none;font-weight:700;font-size:16px;margin-top:10px}
+.app .no{display:inline-block;font-size:15px;color:var(--ink2);background:var(--slate-soft);border:1px solid #c3ccd6;border-radius:10px;padding:6px 10px;margin-top:10px}
+ul.plain{margin:6px 0 0;padding:0 18px 0 0}
+ul.plain li{margin:0 0 6px;font-size:16.5px}
+.hidden{display:none}
+footer.site{text-align:center;font-size:15px;color:var(--ink2);padding:6px 12px 26px;line-height:1.8}
+details summary{min-height:48px;display:flex;align-items:center;font-weight:700;font-size:17.5px;cursor:pointer}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">دليل تطبيقات باي</div>
+  <div class="sub">مين اللي من فريق باي، ومين تطبيق مجتمعي، ومين مش متأكد منه</div>
+</header>
+<nav class="tabs">
+  <a href="./">الأدوات</a>
+  <a href="links.html">فاحص الروابط</a>
+  <a href="apps.html" aria-current="page">دليل التطبيقات</a>
+  <a href="before.html">قبل ما تدوس</a>
+  <a href="../">كشّاف</a>
+</nav>
+<div class="wrap">
+
+  <div class="card">
+    <div class="stamp" id="stamp">بنجيب البيانات…</div>
+    <p class="muted small" id="metaNote"></p>
+    <p class="muted small"><b>الدليل ده بيتكتب بإيد.</b> مش بيسحب من واجهة الإيكوسيستم ولا من أي خدمة، وكل تطبيق جنبه مصدره والتاريخ اللي اتقرأ فيه. لو باي ضافت تطبيق بعد آخر تحديث، مش هتلاقيه هنا.</p>
+  </div>
+
+  <div class="card">
+    <h2>دوّر</h2>
+    <input type="text" id="q" placeholder="اكتب اسم التطبيق أو نوعه" autocapitalize="off" autocorrect="off" spellcheck="false">
+    <p class="muted small" id="count" style="margin-top:8px"></p>
+  </div>
+
+  <div id="list"></div>
+
+  <div class="card">
+    <h3>حاجات الدليل ده مش بيعملها</h3>
+    <ul class="plain">
+      <li>مش بيراجع كود أي تطبيق، ومش بيقول إن تطبيق آمن.</li>
+      <li>مش بيديك روابط للتطبيقات اللي مالقاش رابطها متأكد منه، عشان ما يبعتكش لنطاق مقلد.</li>
+      <li>مش بيعرف التطبيقات اللي لسه مش منشورة أو اللي اتشالت.</li>
+      <li>مش بيعرف اللي بيحصل جوه التطبيق بعد ما تفتحه.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>قبل ما تدفع لحد</h3>
+    <p class="muted small">باي بتقول إن الشركات اللي ليها محفظة باي على الميننت لازم تكون موثقة KYB ومدرجة في قائمتها، وأي حد بيقول غير كده تتعامل معاه بحرص.</p>
+    <p class="small"><a href="https://minepi.com/kyb-list/" target="_blank" rel="noopener noreferrer">قائمة الشركات الموثقة عند باي</a></p>
+  </div>
+
+  <div class="card">
+    <details>
+      <summary>عن نطاقات باي ونطاقات .pi (اضغط)</summary>
+      <div id="notes" class="muted small">…</div>
+    </details>
+  </div>
+</div>
+
+<footer class="site">
+  أدوات أمان باي — مبنية لمستخدمي باي بالعربي.<br>
+  مؤشرات، مش ضمان.
+</footer>
+
+<script>
+(function(){
+"use strict";
+var DATA_URL = "data/pi-data.json";
+var D = null, SRC = {}, APPS = [];
+
+function $(id){ return document.getElementById(id); }
+function esc(s){
+  return String(s == null ? "" : s)
+    .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
+    .replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+}
+function arNorm(s){
+  s = String(s || "");
+  s = s.replace(/[\u064B-\u0652\u0670\u0640]/g, "");
+  s = s.replace(/[\u0623\u0625\u0622\u0671]/g, "\u0627");
+  s = s.replace(/\u0649/g, "\u064A").replace(/\u0629/g, "\u0647");
+  return s.toLowerCase();
+}
+function loadData(cb){
+  var done = false;
+  function fin(e, d){ if(done) return; done = true; cb(e, d); }
+  try{
+    var x = new XMLHttpRequest();
+    x.open("GET", DATA_URL + "?v=" + Date.now(), true);
+    x.onreadystatechange = function(){
+      if(x.readyState !== 4) return;
+      if(x.status >= 200 && x.status < 300){
+        var d = null;
+        try { d = JSON.parse(x.responseText); } catch(e){ fin(e); return; }
+        fin(null, d);
+      } else fin(new Error("HTTP " + x.status));
+    };
+    x.send();
+  }catch(e){ fin(e); }
+}
+function badge(a){
+  if(a.status === "core") return '<span class="badge core">فريق باي — في القائمة الرسمية</span>';
+  if(a.status === "pi-named") return '<span class="badge named">تطبيق مجتمعي — باي ذكرته</span>';
+  return '<span class="badge unknown">مش متأكد</span>';
+}
+function card(a){
+  var h = '<div class="app" data-s="' + esc(arNorm(a.name + " " + a.what + " " + (a.category || ""))) + '">';
+  h += badge(a);
+  h += '<h3>' + esc(a.name) + '</h3>';
+  h += '<p class="what">' + esc(a.what) + '</p>';
+  h += '<p class="note">' + esc(a.statusNote) + '</p>';
+  var i;
+  for(i = 0; i < (a.flags || []).length; i++){
+    h += '<div class="flag">' + esc(a.flags[i]) + '</div>';
+  }
+  if(a.url){
+    h += '<a class="go" href="' + esc(a.url) + '" target="_blank" rel="noopener noreferrer">افتح الموقع</a>';
+  } else {
+    h += '<div class="no">مالقيتش رابط أتأكد منه. دور عليه جوه واجهة الإيكوسيستم في Pi Browser.</div>';
+  }
+  var ids = a.sourceIds || [], lbl = [];
+  for(i = 0; i < ids.length; i++){ if(SRC[ids[i]]) lbl.push('<a href="' + esc(SRC[ids[i]].url) + '" target="_blank" rel="noopener noreferrer">' + esc(SRC[ids[i]].label) + '</a>'); }
+  if(lbl.length) h += '<div class="srcs">المصدر: ' + lbl.join(' · ') + '<br>اتقرأ في: ' + esc(a.readOn) + '</div>';
+  h += '</div>';
+  return h;
+}
+function render(){
+  var q = arNorm($("q").value);
+  var html = "", shown = 0, i, a;
+  for(i = 0; i < APPS.length; i++){
+    a = APPS[i];
+    if(q && arNorm(a.name + " " + a.what + " " + (a.category || "") + " " + (a.statusNote || "")).indexOf(q) < 0) continue;
+    html += card(a);
+    shown++;
+  }
+  $("list").innerHTML = html || '<div class="card muted">مفيش تطبيق بالاسم ده في الدليل.</div>';
+  $("count").innerHTML = "بيبان " + shown + " من " + APPS.length + " تطبيق في الدليل.";
+}
+function renderNotes(){
+  var n = D.namespaceNotes || {}, out = "", k, keys = ["addressBar","passphrase","pinetSubdomains","dotPi","kyb"];
+  for(var i = 0; i < keys.length; i++){
+    k = keys[i];
+    if(n[k]) out += '<p style="margin:0 0 10px">' + esc(n[k]) + '</p>';
+  }
+  $("notes").innerHTML = out || "…";
+}
+function boot(){
+  loadData(function(err, data){
+    if(err || !data){
+      $("stamp").innerHTML = "البيانات مش موجودة";
+      $("metaNote").innerHTML = "مقدرتش أحمّل ملف البيانات، فمفيش دليل أعرضه. اتأكد من الإنترنت وجرب تاني.";
+      $("list").innerHTML = '<div class="card"><button class="btn2" id="retry" type="button" onclick="location.reload()">جرب تاني</button></div>';
+      return;
+    }
+    D = data;
+    var i;
+    for(i = 0; i < (D.sources || []).length; i++) SRC[D.sources[i].id] = D.sources[i];
+    APPS = D.apps || [];
+    $("stamp").innerHTML = "آخر تحديث: " + esc(D.meta.lastUpdatedLabel);
+    $("metaNote").innerHTML = "البيانات بتتحدث بإيد. آخر قراءة للمصادر: " + esc(D.meta.lastUpdated) + ".";
+    renderNotes();
+    render();
+    $("q").addEventListener("input", render);
+  });
+}
+$("stamp").innerHTML = "بنجيب البيانات…";
+boot();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,614 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#0b57d0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%230b57d0%27/%3E%3Ccircle cx=%2729%27 cy=%2728%27 r=%2713%27 fill=%27none%27 stroke=%27white%27 stroke-width=%275%27/%3E%3Cpath d=%27M39 38l11 11%27 stroke=%27white%27 stroke-width=%275%27 stroke-linecap=%27round%27/%3E%3C/svg%3E">
+<title>فاحص روابط باي · أدوات أمان باي</title>
+<style>
+:root{
+  --bg:#eef1f5; --card:#ffffff; --ink:#0f1418; --ink2:#39434f; --line:#cdd5df;
+  --accent:#0b57d0; --accent-soft:#e8f0fe;
+  --red:#a3231c; --red-soft:#fdecea; --orange:#9a4b06; --orange-soft:#fff2e2;
+  --amber:#6b5300; --amber-soft:#fff9e0; --green:#14532d; --green-soft:#e6f4ea;
+  --slate:#28313c; --slate-soft:#e9edf2;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:"SF Arabic","Geeza Pro","Noto Naskh Arabic","Noto Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif;
+  font-size:19px; line-height:1.75;
+}
+img,svg{max-width:100%}
+.wrap{max-width:660px;margin:0 auto;padding:0 12px 28px}
+header{background:linear-gradient(180deg,#0b57d0,#0a49b0);color:#fff;padding:16px 12px 14px;text-align:center}
+.brand{font-size:26px;font-weight:800;letter-spacing:.3px}
+.sub{font-size:16px;opacity:.95;line-height:1.45;margin-top:2px}
+nav.tabs{display:flex;flex-wrap:wrap;gap:7px;padding:10px 12px;background:#fff;border-bottom:1px solid var(--line)}
+nav.tabs a{flex:0 0 auto;min-height:44px;display:flex;align-items:center;padding:5px 11px;border-radius:999px;border:2px solid var(--line);color:var(--ink2);text-decoration:none;font-size:15.5px;font-weight:700;background:#fff}
+nav.tabs a[aria-current="page"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0;box-shadow:0 1px 2px rgba(16,24,40,.05)}
+h2{font-size:21px;margin:0 0 10px;line-height:1.4}
+h3{font-size:18.5px;margin:0 0 6px;line-height:1.45}
+p{margin:0 0 10px}
+.muted{color:var(--ink2);font-size:16.5px}
+.small{font-size:15.5px}
+textarea,input[type=text]{
+  width:100%;min-height:56px;border:2px solid var(--line);border-radius:12px;padding:10px 12px;
+  font-family:inherit;font-size:18px;background:#fff;color:var(--ink)
+}
+textarea{min-height:92px;direction:ltr;text-align:left;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:16px}
+textarea:focus,input:focus,button:focus-visible{outline:3px solid #7aa7ff;outline-offset:2px}
+.btn{display:block;width:100%;min-height:60px;border-radius:14px;border:2px solid var(--accent);background:var(--accent);color:#fff;font-family:inherit;font-size:20px;font-weight:800;margin-top:12px}
+.btn[disabled]{opacity:.55}
+.btn2{display:block;width:100%;min-height:52px;border-radius:14px;border:2px solid var(--line);background:#fff;color:var(--ink2);font-family:inherit;font-size:17px;font-weight:700;margin-top:10px}
+.btn:active,.btn2:active{transform:translateY(1px)}
+.verdict{border-radius:16px;padding:16px;margin:12px 0;border:2px solid var(--line);background:#fff}
+.verdict.ok{background:var(--green-soft);border-color:#9ecfae;color:#0f3d22}
+.verdict.warn{background:var(--amber-soft);border-color:#e8d48a;color:#4d3b00}
+.verdict.bad{background:var(--red-soft);border-color:#e9a9a3;color:#6b1310}
+.verdict.slate{background:var(--slate-soft);border-color:#c3ccd6;color:var(--slate)}
+.verdict .vt{font-size:23px;font-weight:800;line-height:1.35;margin:0 0 6px}
+.verdict .vs{font-size:16.5px;font-weight:700;margin:0 0 8px;opacity:.9}
+ul.plain{margin:6px 0 0;padding:0 18px 0 0}
+ul.plain li{margin:0 0 6px;font-size:17px}
+.badge{display:inline-block;font-size:14.5px;font-weight:800;padding:3px 10px;border-radius:999px;border:2px solid var(--line);background:#fff;color:var(--ink2);margin:0 0 8px}
+.badge.core{background:var(--accent-soft);border-color:#b9d0f8;color:#0b3f9e}
+.badge.named{background:var(--amber-soft);border-color:#e8d48a;color:#5a4600}
+.badge.unknown{background:var(--slate-soft);border-color:#c3ccd6;color:var(--slate)}
+.flag{background:#fff9e0;border:1px solid #e8d48a;border-radius:10px;padding:8px 10px;margin:8px 0 0;font-size:16px;color:#5a4600}
+.kv{font-size:15.5px;color:var(--ink2);margin:6px 0 0}
+.kv code{font-family:ui-monospace,Menlo,Consolas,monospace;direction:ltr;display:inline-block;background:#f1f4f8;border:1px solid var(--line);border-radius:6px;padding:1px 6px;overflow-wrap:anywhere}
+a{color:var(--accent)}
+.srcs{font-size:15px;color:var(--ink2);margin-top:8px;line-height:1.9}
+.srcs a{display:inline-block;margin:0 0 2px}
+.stamp{display:inline-block;background:var(--accent-soft);border:1px solid #b9d0f8;color:#0b3f9e;border-radius:999px;padding:3px 12px;font-size:15px;font-weight:700;margin:4px 0 6px}
+.hidden{display:none}
+footer.site{text-align:center;font-size:15px;color:var(--ink2);padding:6px 12px 26px;line-height:1.8}
+details summary{min-height:48px;display:flex;align-items:center;font-weight:700;font-size:17.5px;cursor:pointer}
+table.off{width:100%;border-collapse:collapse;font-size:15.5px}
+table.off td{border-top:1px solid var(--line);padding:7px 4px;vertical-align:top}
+table.off td.h{font-family:ui-monospace,Menlo,Consolas,monospace;direction:ltr;text-align:left;white-space:nowrap;color:#0b3f9e}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">فاحص روابط باي</div>
+  <div class="sub">الصق لينك، واعرف هو إيه قبل ما تفتحه</div>
+</header>
+<nav class="tabs">
+  <a href="./">الأدوات</a>
+  <a href="links.html" aria-current="page">فاحص الروابط</a>
+  <a href="apps.html">دليل التطبيقات</a>
+  <a href="before.html">قبل ما تدوس</a>
+  <a href="../">كشّاف</a>
+</nav>
+<div class="wrap">
+
+  <div class="card">
+    <h2>الصق اللينك هنا</h2>
+    <p class="muted">لينك لوحده، أو رسالة كاملة جالك فيها لينك. الأداة بتقرأ النص على جهازك، مش بتفتح اللينك، ومش بتبعت حاجة لأي مكان.</p>
+    <p class="muted small">متلصقش العبارة السرية نفسها هنا. الأداة محتاجة اللينك بس. ولو لصقتها بالغلط، امسح الخانة على طول واعتبرها مكشوفة.</p>
+    <textarea id="inp" placeholder="https://wallet.pinet.com" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" dir="ltr"></textarea>
+    <button class="btn" id="go" type="button">افحص</button>
+    <button class="btn2" id="clr" type="button">مسح</button>
+  </div>
+
+  <div id="alert"></div>
+  <div id="out"></div>
+
+  <div class="card">
+    <details>
+      <summary>النطاقات الرسمية اللي الأداة بتعرفها (اضغط تشوفها)</summary>
+      <div id="offTable" class="muted small">بنجيب البيانات…</div>
+      <p class="small muted" style="margin-top:10px">المصدر: مركز أمان باي. الأداة بتقارن بالنطاقات دي بس. أي حاجة تانية مش في القائمة مش معناها إنها نصب، معناها إن الأداة مش قادرة تأكدها.</p>
+    </details>
+  </div>
+
+  <div class="card">
+    <div class="stamp" id="stamp">…</div>
+    <p class="muted small" id="metaNote"></p>
+  </div>
+</div>
+
+<footer class="site">
+  أدوات أمان باي — مبنية لمستخدمي باي بالعربي.<br>
+  مؤشرات، مش ضمان. القرار النهائي ليك، وأقوى إشارة عندك هي شريط عنوان Pi Browser.
+</footer>
+
+<script>
+(function(){
+"use strict";
+
+var DATA_URL = "data/pi-data.json";
+var D = null;
+var OFF = [], OFFMAP = {}, LISTED = {}, CUES = [], WCUES = [], TLDS = {}, PIKEYS = [], SRC = {};
+var lastReport = "";
+
+function $(id){ return document.getElementById(id); }
+function esc(s){
+  return String(s == null ? "" : s)
+    .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
+    .replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+}
+function endsWith(s, suf){
+  if(!s || !suf) return false;
+  return s.length >= suf.length && s.substring(s.length - suf.length) === suf;
+}
+function arNorm(s){
+  s = String(s || "");
+  s = s.replace(/[\u064B-\u0652\u0670\u0640]/g, "");
+  s = s.replace(/[\u0623\u0625\u0622\u0671]/g, "\u0627");
+  s = s.replace(/\u0649/g, "\u064A");
+  s = s.replace(/\u0629/g, "\u0647");
+  s = s.replace(/\u0624/g, "\u0648");
+  s = s.replace(/\u0626/g, "\u064A");
+  return s.toLowerCase();
+}
+var HOMO = {
+  "0":"o","1":"l","3":"e","4":"a","5":"s","7":"t","8":"b","9":"g",
+  "\u0430":"a","\u0435":"e","\u043E":"o","\u0440":"p","\u0441":"c","\u0445":"x",
+  "\u0443":"y","\u0456":"i","\u0455":"s","\u0501":"d","\u0261":"g","\u04BB":"h",
+  "\u03B1":"a","\u03BF":"o","\u03C1":"p","\u03BD":"v"
+};
+function dehomoglyph(s){
+  var out = "", i, ch;
+  s = String(s || "").toLowerCase();
+  s = s.replace(/rn/g, "m").replace(/vv/g, "w").replace(/cl/g, "d").replace(/ii/g, "n");
+  for(i = 0; i < s.length; i++){
+    ch = s.charAt(i);
+    out += (HOMO[ch] || ch);
+  }
+  return out;
+}
+function lev(a, b){
+  a = String(a); b = String(b);
+  var m = a.length, n = b.length, i, j, prev = [], cur = [], tmp;
+  if(!m) return n;
+  if(!n) return m;
+  for(j = 0; j <= n; j++) prev[j] = j;
+  for(i = 1; i <= m; i++){
+    cur[0] = i;
+    for(j = 1; j <= n; j++){
+      cur[j] = Math.min(prev[j] + 1, cur[j-1] + 1, prev[j-1] + (a.charAt(i-1) === b.charAt(j-1) ? 0 : 1));
+    }
+    tmp = prev; prev = cur; cur = tmp;
+  }
+  return prev[n];
+}
+function isIP(h){
+  if(/^\d{1,3}(\.\d{1,3}){3}$/.test(h)) return true;
+  if(h.indexOf(":") >= 0) return true;
+  return false;
+}
+function registrable(h){
+  var p = String(h || "").split(".");
+  if(p.length <= 2) return h;
+  return p[p.length - 2] + "." + p[p.length - 1];
+}
+function tld(h){
+  var p = String(h || "").split(".");
+  return p.length > 1 ? p[p.length - 1] : "";
+}
+
+/* ---------- data ---------- */
+function loadData(cb){
+  var done = false;
+  function fin(err, data){
+    if(done) return;
+    done = true;
+    cb(err, data);
+  }
+  try{
+    var x = new XMLHttpRequest();
+    x.open("GET", DATA_URL + "?v=" + Date.now(), true);
+    x.onreadystatechange = function(){
+      if(x.readyState !== 4) return;
+      if(x.status >= 200 && x.status < 300){
+        var d = null;
+        try { d = JSON.parse(x.responseText); } catch(e){ fin(e); return; }
+        fin(null, d);
+      } else {
+        fin(new Error("HTTP " + x.status));
+      }
+    };
+    x.send();
+  }catch(e){ fin(e); }
+}
+function index(d){
+  D = d;
+  var i, s;
+  for(i = 0; i < (d.sources || []).length; i++){ s = d.sources[i]; SRC[s.id] = s; }
+  for(i = 0; i < (d.officialDomains || []).length; i++){
+    OFF.push(d.officialDomains[i]);
+    OFFMAP[d.officialDomains[i].host] = d.officialDomains[i];
+  }
+  for(i = 0; i < (d.listedApps || []).length; i++){
+    LISTED[d.listedApps[i].host] = d.listedApps[i];
+  }
+  CUES = d.passphraseCues || [];
+  WCUES = d.walletCues || [];
+  PIKEYS = d.piKeywords || [];
+  for(i = 0; i < (d.suspiciousTlds || []).length; i++) TLDS[d.suspiciousTlds[i]] = true;
+}
+
+/* ---------- parsing ---------- */
+function extractUrl(raw){
+  var t = String(raw || "").replace(/[\u200e\u200f\u202a-\u202e]/g, "").trim();
+  if(!t) return null;
+  var cand = null, parts, i, p;
+  if(!/\s/.test(t)) cand = t;
+  else {
+    parts = t.split(/\s+/);
+    for(i = 0; i < parts.length; i++){
+      p = parts[i].replace(/^[«»"'()\[\]<>،,؛;]+/, "").replace(/[«»"'()\[\]<>،,؛;.]+$/, "");
+      if(!p) continue;
+      if(p.indexOf("://") >= 0 || /^[a-z0-9\u0600-\u06FF._-]+\.[a-z\u0600-\u06FF]{2,}/i.test(p)){ cand = p; break; }
+    }
+  }
+  if(!cand) return null;
+  cand = cand.replace(/^[«»"'()\[\]<>،,؛;]+/, "").replace(/[»"'()\[\]<>،,؛;]+$/, "");
+  var scheme = "", m = cand.match(/^([a-z][a-z0-9+.\-]*):\/\//i);
+  if(m){ scheme = m[1].toLowerCase(); cand = cand.substring(m[0].length); }
+  var userinfo = false, at = cand.lastIndexOf("@");
+  if(at >= 0){ userinfo = true; cand = cand.substring(at + 1); }
+  var host = cand.split(/[\/?#]/)[0];
+  var port = "", pm = host.match(/^(.*):(\d+)$/);
+  if(pm){ host = pm[1]; port = pm[2]; }
+  host = host.toLowerCase().replace(/\.+$/, "");
+  if(!host) return null;
+  return { host: host, scheme: scheme, userinfo: userinfo, port: port };
+}
+
+/* ---------- lookalike ---------- */
+var STRONG_WORDS = /(^|-|\.)(wallet|kyc|core|coreteam|team|verify|verification|verified|claim|mainnet|official|support|login|signin|apps?|airdrop|reward|bonus|gift|giveaway|browser|mining|mine|ecosystem|security|help)(-|\.|$)/;
+function lookalike(host){
+  var reasons = [], dh = dehomoglyph(host), i, o, reg, firstLabel, labels, L;
+  if(OFFMAP[host]) return [];
+  for(i = 0; i < OFF.length; i++){
+    o = OFF[i].host;
+    if(dh === o && dh !== host) { reasons.push("مكتوب بحروف شكلها زي " + o + " بالظبط (حروف متشابهة أو أرقام بدل حروف)."); continue; }
+    if(Math.abs(dh.length - o.length) <= 3 && lev(dh, o) <= 2){
+      reasons.push("قريب جدًا في الكتابة من النطاق الرسمي " + o + ".");
+    }
+  }
+  reg = registrable(dh);
+  firstLabel = reg.split(".")[0];
+  var protectedLabels = ["minepi", "pinet", "pinetwork", "piwallet", "picoreteam"];
+  for(i = 0; i < protectedLabels.length; i++){
+    if(firstLabel === protectedLabels[i] && reg !== "minepi.com" && reg !== "pinet.com"){
+      reasons.push("بيستخدم اسم باي الرسمي (" + protectedLabels[i] + ") بنهاية نطاق تانية (" + tld(reg) + ").");
+    }
+  }
+  if(/(^|[.\-])pi[\-_]?(wallet|kyc|core|mine|network|mainnet|browser|app|pay|coin|token)/.test(dh)){
+    reasons.push("اسم مركّب على كلمة باي وكلمة تانية زي wallet أو kyc، وده شكل شائع في صفحات التصيّد.");
+  }
+  if(/(^|[.\-])(wallet|kyc|core|coreteam|verify|claim|mainnet|official|support|login)[\-]?(pi|pinet|minepi)([.\-]|$)/.test(dh)){
+    reasons.push("اسم مركّب على كلمة باي وكلمة تانية زي wallet أو kyc، وده شكل شائع في صفحات التصيّد.");
+  }
+  labels = dh.split(".");
+  for(i = 0; i < labels.length; i++){
+    L = labels[i];
+    if((L.indexOf("pinet") >= 0 || L.indexOf("minepi") >= 0 || L.indexOf("pinetwork") >= 0) &&
+       /(wallet|kyc|coreteam|verify|verification|claim|mainnet|official|support|login|signin|airdrop|reward|bonus|gift|giveaway|mining|browser)/.test(L)){
+      reasons.push("اسم باي متلزق بكلمة تانية في نفس الجزء من النطاق (" + L + ")، وده اسم مركّب مش نطاق باي.");
+    }
+  }
+  if(STRONG_WORDS.test(dh) && (dh.indexOf("pi") >= 0) && TLDS[tld(dh)]){
+    reasons.push("اسم فيه كلمة باي وكلمة إغراء، ونهاية النطاق (" + tld(dh) + ") من النهايات اللي بتتستخدم كتير في صفحات النصب.");
+  }
+  for(i = 0; i < OFF.length; i++){
+    o = OFF[i].host;
+    if(dh !== o && dh.indexOf(o) >= 0){
+      reasons.push("العنوان فيه اسم النطاق الرسمي " + o + " جوه نطاق تاني، والعنوان الحقيقي اللي هتتعامل معاه هو " + dh + ".");
+    }
+  }
+  // de-dupe
+  var seen = {}, out = [];
+  for(i = 0; i < reasons.length; i++){
+    if(!seen[reasons[i]]){ seen[reasons[i]] = 1; out.push(reasons[i]); }
+  }
+  return out;
+}
+
+/* ---------- the verdict ---------- */
+var UNKNOWNS = "الأداة مش بتفتح اللينك ومش بتشوف الصفحة، ومش بتعرف مين صاحب الموقع ولا إيه اللي بيتغير فيه بعد النهاردة. الحكم هنا مقارنة نصية بالنطاقات الرسمية المنشورة وتاريخ آخر تحديث. ده مؤشر، مش ضمان.";
+
+function analyze(raw){
+  var text = String(raw || "");
+  var res = { tone: "slate", title: "", sub: "", lines: [], cues: [], facts: [], sources: [] };
+  var n = arNorm(text), i, c, hit;
+  for(i = 0; i < CUES.length; i++){
+    c = CUES[i];
+    if(c && n.indexOf(arNorm(c)) >= 0) res.cues.push(c);
+  }
+  var wc = [];
+  for(i = 0; i < WCUES.length; i++){
+    c = WCUES[i];
+    if(c && n.indexOf(arNorm(c)) >= 0) wc.push(c);
+  }
+  var u = extractUrl(text);
+  if(!u){
+    res.tone = res.cues.length ? "bad" : "slate";
+    res.title = res.cues.length ? "النص ده فيه كلام عن العبارة السرية" : "مالقيتش لينك في النص";
+    res.sub = res.cues.length ? "" : "الصق لينك، أو رسالة كاملة فيها لينك.";
+    if(res.cues.length){
+      res.lines.push("مهما كان اللينك، لو حد طلب منك العبارة السرية أو المفتاح الخاص، خلاص ده تحذير كفاية: متبعتهمش ومتكتبهمش.");
+    }
+    return res;
+  }
+  var h = u.host;
+  res.facts.push(["العنوان اللي اتقرأ", h]);
+  res.facts.push(["النطاق", registrable(h)]);
+  if(u.scheme) res.facts.push(["نوع اللينك", u.scheme + "://"]);
+  if(u.port) res.facts.push(["بورت", u.port]);
+
+  if(u.scheme === "javascript" || u.scheme === "data" || u.scheme === "vbscript"){
+    res.tone = "bad";
+    res.title = "ده مش لينك موقع";
+    res.sub = "اللينك ده كود بيتنفذ في الصفحة، مش عنوان موقع.";
+    res.lines.push("النوع ده من اللينكات بيستخدم عشان ياخد بياناتك أو يعدل حاجة في الصفحة اللي إنت فاتحها. متفتحهوش.");
+    return res;
+  }
+  if(u.userinfo){
+    res.tone = "bad";
+    res.title = "اللينك مخدوع";
+    res.sub = "في علامة @ في العنوان، والعنوان الحقيقي هو اللي بعد @.";
+    res.lines.push("الجزء اللي قبل @ مجرد كلام بيتعرض في الشريط عشان يشبه اسم مشهور. الموقع الحقيقي اللي هتفتحه هو: " + h + ".");
+    res.lines.push("ده أسلوب تصيّد معروف، والأفضل متفتحهوش من الأصل.");
+    return res;
+  }
+  if(h.indexOf("xn--") >= 0){
+    res.tone = "warn";
+    res.title = "العنوان فيه حروف مش لاتينية";
+    res.sub = "النطاق ده مستخدم فيه حروف من لغات تانية عشان يشبه اسم معروف.";
+    res.lines.push("النوع ده اسمه نطاق مشابه (punycode)، وبيستخدم كتير في صفحات بتقلد مواقع كبيرة. متكتبش فيه أي بيانات محفظة.");
+    res.tone = "bad";
+    return res;
+  }
+  if(isIP(h)){
+    res.tone = "warn";
+    res.title = "ده عنوان رقمي، مش نطاق";
+    res.sub = "اللينكات الرسمية بتستخدم أسماء زي wallet.pinet.com، مش أرقام.";
+    res.lines.push("عنوان رقمي معناه إنك بتتعامل مع سيرفر مباشرة من غير اسم معروف. متحطش فيه أي حاجة تخص المحفظة.");
+    return res;
+  }
+
+  var listed = LISTED[h];
+  var official = OFFMAP[h];
+  var look = lookalike(h);
+  var isPinetSub = endsWith(h, ".pinet.com");
+  var isMinepiSub = endsWith(h, ".minepi.com");
+  var isDotPi = endsWith(h, ".pi");
+
+  if(official){
+    res.tone = "ok";
+    res.title = "نطاق رسمي";
+    res.sub = official.what + ".";
+    res.lines.push("النطاق ده مدرج حرفيًا في قائمة النطاقات الرسمية اللي باي نشرتها في مركز الأمان، وتاريخ قراءتي للقائمة موجود تحت.");
+    if(h === "wallet.pinet.com"){
+      res.lines.push("ده المكان الوحيد اللي المفروض تكتب فيه العبارة السرية، وجوه Pi Browser. لو الصفحة اللي قدامك شكلها المحفظة ومش على النطاق ده بالظبط، هي مش المحفظة.");
+    } else {
+      res.lines.push("الموقع الرسمي مش معناه إن كل اللي مكتوب فيه أو كل لينك جواه آمن. لسه متبعتش العبارة السرية لأي حد.");
+    }
+    if(look.length) res.lines.push("ملاحظة: الشكل النصي قريب من نطاقات تانية مشبوهة، بس المطابقة الرسمية هنا مضبوطة حرف بحرف.");
+    res.sources.push("safety");
+    return res;
+  }
+  if(h === "pinet.com" || h === "minepi.com"){
+    res.tone = "ok";
+    res.title = "نطاق رسمي";
+    res.sub = h === "pinet.com" ? "PiNet، وهو مدرج في قائمة النطاقات الرسمية." : "موقع باي الرسمي.";
+    res.lines.push("المطابقة حرف بحرف مع القائمة الرسمية.");
+    res.sources.push("safety");
+    return res;
+  }
+  if(listed){
+    res.tone = "warn";
+    res.title = "تطبيق مجتمعي باي ذكرته";
+    res.sub = listed.name + " — " + listed.statusNote;
+    res.lines.push("كون باي ذكرت التطبيق مش معناه إنها بتراجعه أو بتضمنه. باي نفسها بتقول إن مسؤولية التأكد من أي تطبيق على المستخدم.");
+    res.lines.push("لو هتدفع، ابدأ بمبلغ صغير، واتأكد إنك جوه Pi Browser وشايف مؤشر التطبيق في شريط العنوان.");
+    res.sources.push("mainnet-apps");
+    res.sources = res.sources.concat(listed.sourceIds || []);
+    return res;
+  }
+  if(isDotPi){
+    res.tone = "warn";
+    res.title = "نطاق .pi";
+    res.sub = "مساحة نطاقات باي، لكن النطاق نفسه ملك مستخدم، مش فريق باي.";
+    res.lines.push("نطاقات .pi بتتاخد بالمزاد، وأي حد كسب نطاق بيبقى مالكه. آخر النطاق .pi معناه إنه متسجل في مساحة باي، مش إن الصفحة رسمية.");
+    res.lines.push("لو الصفحة دي بتطلب العبارة السرية أو بتحاول \"تفعّل\" المحفظة، اعتبرها تصيّد مهما كان اسمها.");
+    res.sources.push("pi-day-2025");
+    res.sources.push("domains");
+    return res;
+  }
+  if(isPinetSub){
+    res.tone = "warn";
+    res.title = "جوه نطاق باي، بس مش في القائمة الرسمية";
+    res.sub = "نطاق فرعي على pinet.com، ومش من النطاقات اللي باي نشرتها.";
+    res.lines.push("نطاقات pinet.com الفرعية بتتستخدم كمان لتطبيقات مجتمعية عن طريق PiNet، فالنطاق الفرعي لوحده مش دليل إن الصفحة من فريق باي.");
+    res.lines.push("شوف مؤشر شريط العنوان في Pi Browser قبل ما تدوس أي حاجة. لو مفيش مؤشر تطبيق مدرج، اتعامل معاها كموقع عادي.");
+    res.sources.push("pinet-docs");
+    res.sources.push("browser-update");
+    return res;
+  }
+  if(isMinepiSub){
+    res.tone = "warn";
+    res.title = "نطاق فرعي على موقع باي، مش في القائمة";
+    res.sub = "الموقع على سيرفر باي، بس العنوان ده مش من العناوين اللي باي نشرتها.";
+    res.lines.push("باي نشرت قائمة عناوين محددة. أي عنوان فرعي تاني مش في القائمة مش قادر أأكده من غير ما أشوفه.");
+    res.lines.push("افتح اللينك من مركز أمان باي أو من واجهة الإيكوسيستم بدل ما تدوس عليه من رسالة.");
+    res.sources.push("safety");
+    return res;
+  }
+  if(look.length){
+    res.tone = "bad";
+    res.title = "شكل نطاق تصيّد معروف";
+    res.sub = "النطاق ده مش في القائمة الرسمية، وشكله متصمم يشبه نطاق باي.";
+    for(i = 0; i < look.length && i < 4; i++) res.lines.push(look[i]);
+    res.lines.push("مفيش سبب حقيقي يخلي نطاق باي الرسمي يتكتب بحروف زيادة أو نهاية تانية. متفتحهوش ومتكتبش فيه أي حاجة.");
+    res.sources.push("safety");
+    res.sources.push("bitget-phishing");
+    return res;
+  }
+
+  res.tone = "slate";
+  res.title = "مش قادر أتأكد";
+  res.sub = "النطاق ده مش في قائمة النطاقات الرسمية، ومش باين إنه تصيّد.";
+  res.lines.push("مش كل نطاق مش معروف يبقى نصب، ومش كل نطاق مش معروف يبقى آمن. الأداة معندهاش بيانات عنه.");
+  res.lines.push("الخطوة الصح: افتح الحاجة من جوه Pi Browser وشوف مؤشر شريط العنوان، أو دوّر على التطبيق في واجهة الإيكوسيستم.");
+  if(TLDS[tld(h)]){
+    res.lines.push("ملاحظة: نهاية النطاق (" + tld(h) + ") من النهايات اللي بتتستخدم كتير في صفحات نصب. متحطش فيها بيانات محفظة.");
+  }
+  if(/\d/.test(registrable(h)) && /(pi|minepi|pinet)/.test(registrable(h))){
+    res.lines.push("ملاحظة: النطاق فيه أرقام وكلمة باي مع بعض، وده شكل شائع في النطاقات المقلدة.");
+  }
+  if(wc.length){
+    res.lines.push("النص اللي لصقته فيه كلام عن المحفظة أو التفعيل أو التحقق. لو الصفحة بتطلب أي خطوة على المحفظة، خد بالك: المحفظة مش محتاجة حد يفعّلها.");
+  }
+  return res;
+}
+
+/* ---------- render ---------- */
+function renderCueAlert(cues){
+  var box = $("alert");
+  if(!cues.length){ box.innerHTML = ""; return; }
+  var seen = {}, uniq = [], k, i;
+  for(i = 0; i < cues.length; i++){
+    k = arNorm(cues[i]).replace(/^\u0627\u0644/, "");
+    if(!seen[k]){ seen[k] = 1; uniq.push(cues[i]); }
+  }
+  var list = uniq.slice(0, 3).join(" · ");
+  box.innerHTML =
+    '<div class="verdict bad">' +
+      '<p class="vt">أعلى تحذير: النص ده فيه كلام عن العبارة السرية</p>' +
+      '<p class="vs">لو أي حد أو أي صفحة طلبت منك العبارة السرية أو المفتاح الخاص، متكتبهاش ومتبعتهمش. مفيش تطبيق باي شرعي بيطلبها، ومفيش حد من فريق باي بيطلبها.</p>' +
+      '<ul class="plain">' +
+        '<li>المكان الوحيد اللي بتتكتب فيه العبارة السرية هو <code>wallet.pinet.com</code> جوه Pi Browser.</li>' +
+        '<li>اللي بياخد العبارة السرية بياخد المحفظة كلها، والتحويل على البلوكشين مفيش فيه رجوع.</li>' +
+        '<li>الكلمات اللي لقيتها في النص: ' + esc(list) + '</li>' +
+      '</ul>' +
+      '<p class="kv">ده مش حكم على اللينك لوحده، ده حكم على النص اللي إنت لصقته.</p>' +
+    '</div>';
+}
+
+function render(res){
+  var box = $("out"), html = "", i;
+  html += '<div class="verdict ' + res.tone + '">';
+  html += '<p class="vt">' + esc(res.title) + '</p>';
+  if(res.sub) html += '<p class="vs">' + esc(res.sub) + '</p>';
+  if(res.lines.length){
+    html += '<ul class="plain">';
+    for(i = 0; i < res.lines.length; i++) html += '<li>' + esc(res.lines[i]) + '</li>';
+    html += '</ul>';
+  }
+  html += '<p class="kv" style="margin-top:12px"><b>اللي الأداة مش قادرة تعرفه:</b> ' + esc(UNKNOWNS) + '</p>';
+  if(res.facts.length){
+    for(i = 0; i < res.facts.length; i++){
+      html += '<p class="kv">' + esc(res.facts[i][0]) + ': <code>' + esc(res.facts[i][1]) + '</code></p>';
+    }
+  }
+  if(res.sources.length){
+    var seen = {}, ids = [];
+    for(i = 0; i < res.sources.length; i++){
+      if(!seen[res.sources[i]] && SRC[res.sources[i]]){ seen[res.sources[i]] = 1; ids.push(res.sources[i]); }
+    }
+    if(ids.length){
+      html += '<div class="srcs">المصادر: ';
+      for(i = 0; i < ids.length; i++){
+        html += '<a href="' + esc(SRC[ids[i]].url) + '" target="_blank" rel="noopener noreferrer">' + esc(SRC[ids[i]].label) + '</a>' + (i < ids.length - 1 ? ' · ' : '');
+      }
+      html += '</div>';
+    }
+  }
+  html += '</div>';
+  html += '<div class="card"><button class="btn2" id="copyBtn" type="button">انسخ الحكم</button><p class="muted small" style="margin-top:8px">ينفع تبعته لحد في العيلة قبل ما يدوس على لينك.</p></div>';
+  box.innerHTML = html;
+  var cb = $("copyBtn");
+  if(cb) cb.addEventListener("click", function(){ copyReport(); });
+  lastReport = buildReport(res);
+}
+
+function buildReport(res){
+  var t = "فاحص روابط باي — الحكم: " + res.title + "\n";
+  if(res.sub) t += res.sub + "\n";
+  for(var i = 0; i < res.lines.length; i++) t += "- " + res.lines[i] + "\n";
+  t += "اللي الأداة مش قادرة تعرفه: " + UNKNOWNS + "\n";
+  if(D && D.meta) t += "آخر تحديث لبيانات الأداة: " + D.meta.lastUpdatedLabel + "\n";
+  return t;
+}
+function copyReport(){
+  var ta = document.createElement("textarea");
+  ta.value = lastReport;
+  ta.setAttribute("readonly", "readonly");
+  ta.style.position = "fixed";
+  ta.style.top = "-1000px";
+  document.body.appendChild(ta);
+  ta.select();
+  var ok = false;
+  try { ok = document.execCommand("copy"); } catch(e){ ok = false; }
+  document.body.removeChild(ta);
+  var b = $("copyBtn");
+  if(b) b.innerHTML = ok ? "اتنسخ ✓" : "مقدرتش أنسخ، حدد النص بإيدك";
+}
+
+function renderOfficialTable(){
+  var html = '<table class="off">', i, o;
+  for(i = 0; i < OFF.length; i++){
+    o = OFF[i];
+    html += '<tr><td class="h">' + esc(o.host) + '</td><td>' + esc(o.what) + '</td></tr>';
+  }
+  html += '</table>';
+  $("offTable").innerHTML = html;
+}
+
+function doScan(){
+  if(!D) return;
+  var raw = $("inp").value;
+  var res = analyze(raw);
+  renderCueAlert(res.cues || []);
+  render(res);
+  if($("out").scrollIntoView) { /* keep position */ }
+}
+
+/* ---------- boot ---------- */
+function boot(){
+  loadData(function(err, data){
+    if(err || !data){
+      $("go").disabled = true;
+      $("stamp").innerHTML = "البيانات مش موجودة";
+      $("offTable").innerHTML = "مقدرتش أحمّل ملف البيانات.";
+      $("out").innerHTML =
+        '<div class="verdict warn">' +
+        '<p class="vt">ملف البيانات مش راضي يفتح</p>' +
+        '<p class="vs">الأداة مش هتحكم على لينك من غير بياناتها، عشان ما تديكش حكم غلط.</p>' +
+        '<ul class="plain"><li>اتأكد من الإنترنت وجرب تاني.</li><li>لو الأداة مفتوحة من مكان تاني غير الموقع، لازم ملف <code>data/pi-data.json</code> يكون موجود جنب الصفحة.</li></ul>' +
+        '<button class="btn2" id="retry" type="button">جرب تاني</button>' +
+        '</div>';
+      var rb = $("retry");
+      if(rb) rb.addEventListener("click", function(){ location.reload(); });
+      return;
+    }
+    index(data);
+    $("go").disabled = false;
+    $("stamp").innerHTML = "آخر تحديث للبيانات: " + esc(data.meta.lastUpdatedLabel);
+    $("metaNote").innerHTML = "البيانات بتتحدث بإيد، مش تلقائي. كل نطاق في الجدول جنبه تاريخ قراءته من مصدره. الأداة مش بتستخدم أي خدمة خارجية وقت الفحص.";
+    renderOfficialTable();
+    $("inp").focus();
+  });
+}
+$("go").addEventListener("click", doScan);
+$("clr").addEventListener("click", function(){ $("inp").value = ""; $("out").innerHTML = ""; $("alert").innerHTML = ""; $("inp").focus(); });
+$("inp").addEventListener("keydown", function(e){
+  if(e.key === "Enter" && !e.shiftKey){ e.preventDefault(); doScan(); }
+});
+$("go").disabled = true;
+boot();
+})();
+</script>
+</body>
+</html>

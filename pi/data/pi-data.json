@@ -1,0 +1,535 @@
+{
+  "meta": {
+    "version": "1.0",
+    "lastUpdated": "2026-12-15",
+    "lastUpdatedLabel": "15 ديسمبر 2026",
+    "maintainedBy": "يدوي",
+    "about": "كل حقيقة في الملف ده مكتوب جنبها مصدرها والتاريخ اللي اتقرأت فيه. الملف بيتحدث بإيد، مش تلقائي، فممكن يكون فيه حاجة باي غيّرتها بعد تاريخ آخر تحديث."
+  },
+
+  "sources": [
+    {
+      "id": "safety",
+      "label": "مركز أمان باي (قائمة النطاقات الرسمية)",
+      "url": "https://minepi.com/safety/",
+      "readOn": "2026-12-15"
+    },
+    {
+      "id": "wallet-safety",
+      "label": "مدونة باي: حماية محفظة باي",
+      "url": "https://minepi.com/blog/pi-wallet-safety/",
+      "published": "2025-06-05",
+      "readOn": "2026-12-15"
+    },
+    {
+      "id": "browser-update",
+      "label": "مدونة باي: تحديث شكل Pi Browser ومؤشرات شريط العنوان",
+      "url": "https://minepi.com/blog/pi-browser-update/",
+      "published": "2024-02-22",
+      "readOn": "2026-12-15"
+    },
+    {
+      "id": "pi-day-2025",
+      "label": "مدونة باي: يوم باي 2025 ونطاقات .pi",
+      "url": "https://minepi.com/blog/pi-day-2025/",
+      "published": "2025-03-14",
+      "readOn": "2026-12-15"
+    },
+    {
+      "id": "domains",
+      "label": "موقع مزاد نطاقات .pi",
+      "url": "https://domains.pinet.com/",
+      "readOn": "2026-12-15"
+    },
+    {
+      "id": "hackathon-2025",
+      "label": "مدونة باي: الفايزين في هاكاثون 2025",
+      "url": "https://minepi.com/blog/hackathon-2025-winners/",
+      "published": "2025-12-11",
+      "readOn": "2026-12-15"
+    },
+    {
+      "id": "commerce-hackathon",
+      "label": "مدونة باي: فايزين هاكاثون التجارة 2024",
+      "url": "https://minepi.com/blog/commerce-hackathon-announcement/",
+      "published": "2024-03-22",
+      "readOn": "2026-12-15"
+    },
+    {
+      "id": "mainnet-apps",
+      "label": "مدونة باي: أول تطبيقات ميننت في واجهة الإيكوسيستم",
+      "url": "https://minepi.com/blog/welcoming-mainnet-apps/",
+      "published": "2024-12-27",
+      "readOn": "2026-12-15"
+    },
+    {
+      "id": "eco-updates",
+      "label": "مدونة باي: تطبيقات جديدة في واجهة الإيكوسيستم",
+      "url": "https://minepi.com/blog/ecosystem-and-product-updates/",
+      "published": "2025-05-23",
+      "readOn": "2026-12-15"
+    },
+    {
+      "id": "kyb",
+      "label": "قائمة الشركات الموثقة KYB عند باي",
+      "url": "https://minepi.com/kyb-list/",
+      "readOn": "2026-12-15"
+    },
+    {
+      "id": "pinet-about",
+      "label": "صفحة PiNet عن نفسه",
+      "url": "https://pinet.com/about",
+      "readOn": "2026-12-15"
+    },
+    {
+      "id": "pinet-docs",
+      "label": "توثيق مطوري باي: PiNet ونطاقات التطبيقات",
+      "url": "https://pi-apps.github.io/pi-sdk-docs/pitopics/PiNet",
+      "readOn": "2026-12-15"
+    },
+    {
+      "id": "sevn-finding",
+      "label": "مقال مستقل: إزاي تلاقي تطبيقات باي وتعرف تثق في مين (طرف تالت، مش باي)",
+      "url": "https://sevn.blog/posts/finding-pi-apps",
+      "readOn": "2026-12-15"
+    },
+    {
+      "id": "bitget-phishing",
+      "label": "مقال مستقل عن تصيّد باي والنطاقات المشابهة (طرف تالت، مش باي)",
+      "url": "https://www.bitget.com/wiki/pi-network-phishing",
+      "readOn": "2026-12-15"
+    },
+    {
+      "id": "cryptocompass",
+      "label": "مقال مستقل: أنماط النصب الشائعة على مستخدمي باي (طرف تالت، مش باي)",
+      "url": "https://cryptocompass.com/articles/pi-network-scam-prevention-how-to-spot-fake-pi-platforms",
+      "published": "2026-10-02",
+      "readOn": "2026-12-15"
+    }
+  ],
+
+  "officialDomains": [
+    {
+      "host": "minepi.com",
+      "what": "موقع باي الرسمي (وفيه مركز الأمان والدعم والويكي تحت نفس النطاق)",
+      "kind": "root",
+      "sourceIds": ["safety"],
+      "readOn": "2026-12-15"
+    },
+    {
+      "host": "wallet.pinet.com",
+      "what": "محفظة باي — المكان الوحيد اللي المفروض تكتب فيه العبارة السرية، وجوه Pi Browser",
+      "kind": "core",
+      "sourceIds": ["safety", "wallet-safety"],
+      "readOn": "2026-12-15"
+    },
+    {
+      "host": "kyc.pinet.com",
+      "what": "توثيق الهوية (KYC)",
+      "kind": "core",
+      "sourceIds": ["safety"],
+      "readOn": "2026-12-15"
+    },
+    {
+      "host": "chat.pinet.com",
+      "what": "شات باي",
+      "kind": "core",
+      "sourceIds": ["safety"],
+      "readOn": "2026-12-15"
+    },
+    {
+      "host": "fireside.pinet.com",
+      "what": "فايرسايد فوروم",
+      "kind": "core",
+      "sourceIds": ["safety"],
+      "readOn": "2026-12-15"
+    },
+    {
+      "host": "brainstorm.pinet.com",
+      "what": "برينستورم",
+      "kind": "core",
+      "sourceIds": ["safety"],
+      "readOn": "2026-12-15"
+    },
+    {
+      "host": "blockexplorer.minepi.com",
+      "what": "مستكشف بلوكشين باي",
+      "kind": "core",
+      "sourceIds": ["safety"],
+      "readOn": "2026-12-15"
+    },
+    {
+      "host": "mine.pinet.com",
+      "what": "تطبيق التعدين على PiNet",
+      "kind": "core",
+      "sourceIds": ["safety"],
+      "readOn": "2026-12-15"
+    },
+    {
+      "host": "develop.pinet.com",
+      "what": "منصة مطوري باي",
+      "kind": "core",
+      "sourceIds": ["safety"],
+      "readOn": "2026-12-15"
+    },
+    {
+      "host": "ecosystem.pinet.com",
+      "what": "واجهة الإيكوسيستم — دليل تطبيقات باي الرسمي",
+      "kind": "core",
+      "sourceIds": ["safety"],
+      "readOn": "2026-12-15"
+    },
+    {
+      "host": "domains.pinet.com",
+      "what": "مزاد نطاقات .pi",
+      "kind": "core",
+      "sourceIds": ["pi-day-2025", "domains"],
+      "readOn": "2026-12-15"
+    },
+    {
+      "host": "pinet.com",
+      "what": "PiNet — بيخلي تطبيقات باي تشتغل في المتصفحات العادية",
+      "kind": "root",
+      "sourceIds": ["safety", "pinet-about"],
+      "readOn": "2026-12-15"
+    }
+  ],
+
+  "namespaceNotes": {
+    "pinetSubdomains": "نطاقات pinet.com الفرعية مش كلها من فريق باي: PiNet بيدي تطبيقات مجتمعية رابط على pinet.com، وباي بتقول إن روابط Pi Browser نفسها بقت/هتبقى على نطاقات pinet.com. فالنطاق الفرعي لوحده مش دليل إن الصفحة رسمية.",
+    "dotPi": "نطاقات .pi مساحة نطاقات تابعة لباي، لكن كل نطاق منها بياخده مستخدم عن طريق المزاد وبيبقى ملكه هو، مش ملك فريق باي. النطاق اللي آخره .pi معناه إنه مسجل في مساحة باي، مش إنه رسمي.",
+    "addressBar": "Pi Browser بيعرض مؤشرات حوالين العنوان الصفحة نفسها مش قادرة تغيّرها: تطبيق من فريق باي، تطبيق مدرج في الإيكوسيستم، تطبيق موثّق أو غير موثّق، أو موقع عادي. دي أقوى إشارة عندك، والأداة دي مش بديل عنها.",
+    "passphrase": "باي بتقول صريح: متتعاملش مع أي موقع أو تطبيق بيطلب العبارة السرية غير wallet.pinet.com جوه Pi Browser. ومفيش أي حد من فريق باي بيطلب منك العبارة السرية أو كود تحقق أو باسورد.",
+    "kyb": "باي بتقول إن الشركات اللي معاها محفظة على ميننت لازم تكون موثقة KYB ومدرجة في قائمتها، وأي شركة بتقول غير كده تتعامل معاها بحرص."
+  },
+
+  "listedApps": [
+    {
+      "host": "mapofpi.com",
+      "name": "Map of Pi",
+      "statusNote": "باي ذكرته كفايز في هاكاثون التجارة 2024. مدرج في واجهة الإيكوسيستم؟ مدونة باي مش بتقول ده حرفيًا.",
+      "sourceIds": ["commerce-hackathon"],
+      "readOn": "2026-12-15"
+    }
+  ],
+
+  "passphraseCues": [
+    "passphrase", "pass phrase", "secret phrase", "seed phrase", "recovery phrase",
+    "private key", "12 words", "24 words", "12-word", "24-word", "mnemonic",
+    "العبارة السرية", "عبارة السرية", "عباره السريه", "عبارة الاسترداد", "العبارات السرية",
+    "كلمة السر", "كلمه السر", "الكلمات السرية", "12 كلمة", "24 كلمة", "المفتاح الخاص",
+    "مفتاحك الخاص", "seed"
+
+  ],
+
+  "walletCues": [
+    "wallet", "محفظة", "محفظتك", "validate", "verify", "verification", "migrate", "migration",
+    "claim", "unlock", "sync", "restore", "restore wallet", "airdrop", "reward", "bonus",
+    "تفعيل", "تحقق", "ترحيل", "استلام", "استرداد", "مكافأة", "هدية", "جوايز", "مجانا", "مجانًا"
+  ],
+
+  "suspiciousTlds": [
+    "xyz", "top", "click", "site", "online", "shop", "store", "icu", "cyou", "cfd",
+    "buzz", "rest", "monster", "sbs", "lol", "tk", "ml", "ga", "cf", "gq", "zip", "mov",
+    "live", "fun", "pro", "vip", "info", "work", "today", "life", "world", "space", "website"
+  ],
+
+  "piKeywords": [
+    "pi", "pinet", "minepi", "pinetwork", "core", "coreteam", "wallet", "kyc", "mainnet",
+    "brainstorm", "fireside", "pioneer", "باي", "بي نتورك", "محفظة"
+  ],
+
+  "apps": [
+    {
+      "name": "محفظة باي",
+      "what": "المحفظة الرسمية. المكان الوحيد اللي المفروض تكتب فيه العبارة السرية، وجوه Pi Browser.",
+      "status": "core",
+      "statusNote": "مدرج في قائمة النطاقات الرسمية بمركز أمان باي.",
+      "url": "https://wallet.pinet.com",
+      "category": "محفظة",
+      "flags": ["أي صفحة تانية بتطلب العبارة السرية هي محاولة تصيّد، حتى لو شكلها نسخة طبق الأصل."],
+      "sourceIds": ["safety", "wallet-safety"],
+      "readOn": "2026-12-15"
+    },
+    {
+      "name": "KYC",
+      "what": "توثيق الهوية اللي بيفتح لك الميننت.",
+      "status": "core",
+      "statusNote": "مدرج في قائمة النطاقات الرسمية بمركز أمان باي.",
+      "url": "https://kyc.pinet.com",
+      "category": "حساب",
+      "flags": [],
+      "sourceIds": ["safety"],
+      "readOn": "2026-12-15"
+    },
+    {
+      "name": "واجهة الإيكوسيستم",
+      "what": "دليل تطبيقات باي جوه Pi Browser، وفيه قسم ميننت وقسم هاكاثون.",
+      "status": "core",
+      "statusNote": "مدرج في قائمة النطاقات الرسمية بمركز أمان باي. باي بتقول التطبيقات اللي جواه متفلترة بس مش من صنع الفريق ومش مضمونة.",
+      "url": "https://ecosystem.pinet.com",
+      "category": "دليل",
+      "flags": ["الوجود في الدليل مش تزكية: باي نفسها بتقول إنها مش بتراجع التطبيقات ولا بتضمنها."],
+      "sourceIds": ["safety", "mainnet-apps"],
+      "readOn": "2026-12-15"
+    },
+    {
+      "name": "PiNet",
+      "what": "بوابة بتخلي تطبيقات باي تتفتح في المتصفحات العادية (كروم، سفاري).",
+      "status": "core",
+      "statusNote": "مدرج في قائمة النطاقات الرسمية بمركز أمان باي.",
+      "url": "https://pinet.com",
+      "category": "بنية تحتية",
+      "flags": ["PiNet بيدي كمان روابط لتطبيقات مجتمعية تحت pinet.com، فالنطاق الفرعي مش دليل على إن الصفحة رسمية."],
+      "sourceIds": ["safety", "pinet-about", "pinet-docs"],
+      "readOn": "2026-12-15"
+    },
+    {
+      "name": "مزاد نطاقات .pi",
+      "what": "مكان شراء نطاقات .pi. النطاق اللي بيكسبه مستخدم بيبقى ملكه هو.",
+      "status": "core",
+      "statusNote": "مذكور في مدونة باي الرسمية عن يوم باي 2025، والموقع شغال على domains.pinet.com.",
+      "url": "https://domains.pinet.com",
+      "category": "بنية تحتية",
+      "flags": ["نطاق .pi مملوك لمستخدم فاز في المزاد، مش لفريق باي."],
+      "sourceIds": ["pi-day-2025", "domains"],
+      "readOn": "2026-12-15"
+    },
+    {
+      "name": "مركز أمان باي",
+      "what": "الصفحة الرسمية اللي فيها قائمة النطاقات والقنوات الرسمية وتنبيهات الأمان.",
+      "status": "core",
+      "statusNote": "الصفحة نفسها هي مصدر قائمة النطاقات الرسمية.",
+      "url": "https://minepi.com/safety/",
+      "category": "أمان",
+      "flags": [],
+      "sourceIds": ["safety"],
+      "readOn": "2026-12-15"
+    },
+    {
+      "name": "قائمة KYB",
+      "what": "الشركات الموثقة اللي مسموح لها تحمل محفظة باي على الميننت.",
+      "status": "core",
+      "statusNote": "صفحة رسمية على موقع باي.",
+      "url": "https://minepi.com/kyb-list/",
+      "category": "أمان",
+      "flags": ["أي شركة بتقول إنها بتستقبل باي على محفظة ميننت ولازم تكون في القائمة دي."],
+      "sourceIds": ["kyb"],
+      "readOn": "2026-12-15"
+    },
+    {
+      "name": "Map of Pi",
+      "what": "خريطة بتوريك المحلات القريبة منك اللي بتقبل باي.",
+      "status": "pi-named",
+      "statusNote": "باي ذكرته كفايز في هاكاثون التجارة 2024. مدرج في واجهة الإيكوسيستم؟ مدونة باي مش بتقول ده حرفيًا، فالأمانة إني أقولك مش متأكد.",
+      "url": "https://mapofpi.com",
+      "category": "تجارة",
+      "flags": ["تطبيق مجتمعي، مش من فريق باي.", "الدفع بيتأكد في محفظتك إنت، ومفيش تطبيق محتاج عبارتك السرية."],
+      "sourceIds": ["commerce-hackathon"],
+      "readOn": "2026-12-15"
+    },
+    {
+      "name": "PyNook",
+      "what": "دليل وخريطة لمحلات باي، فايز هاكاثون التجارة 2024.",
+      "status": "pi-named",
+      "statusNote": "باي ذكرته كفايز في هاكاثون التجارة 2024.",
+      "url": null,
+      "category": "تجارة",
+      "flags": ["تطبيق مجتمعي.", "مالقيتش رابطه الرسمي متأكد منه، فدور عليه جوه واجهة الإيكوسيستم بدل ما تدور عليه في جوجل."],
+      "sourceIds": ["commerce-hackathon"],
+      "readOn": "2026-12-15"
+    },
+    {
+      "name": "City for Pi",
+      "what": "تطبيق تجارة محلية، اتذكر كتقدير خاص في هاكاثون التجارة 2024.",
+      "status": "pi-named",
+      "statusNote": "باي ذكرته كتطبيق جدير بالتقدير، مش فايز.",
+      "url": null,
+      "category": "تجارة",
+      "flags": ["تطبيق مجتمعي، ومفيش تأكيد إنه لسه شغال."],
+      "sourceIds": ["commerce-hackathon"],
+      "readOn": "2026-12-15"
+    },
+    {
+      "name": "EasyGoods",
+      "what": "واجهة متاجر للتجار على باي، اتذكرت كتقدير خاص في هاكاثون التجارة 2024.",
+      "status": "pi-named",
+      "statusNote": "باي ذكرته كتطبيق جدير بالتقدير، مش فايز.",
+      "url": null,
+      "category": "تجارة",
+      "flags": ["تطبيق مجتمعي، ومفيش تأكيد إنه لسه شغال."],
+      "sourceIds": ["commerce-hackathon"],
+      "readOn": "2026-12-15"
+    },
+    {
+      "name": "Blind_Lounge",
+      "what": "تطبيق تواصل وتعرف مجهول الهوية، مفتوح للموثقين KYC بس، وفيه رسوم باي لإنشاء بروفايل.",
+      "status": "pi-named",
+      "statusNote": "المركز الأول في هاكاثون 2025. باي بتقول إن كل تطبيقات الهاكاثون تحت تاب hackathon2025 في قسم الميننت.",
+      "url": null,
+      "category": "تواصل",
+      "flags": ["تطبيق مجتمعي لسه بيتطور، وباي نفسها بتقول ممكن تلاقي أخطاء أو نواقص.", "التعرف على ناس مجهولين فيه مخاطرة اجتماعية مش بس مالية."],
+      "sourceIds": ["hackathon-2025"],
+      "readOn": "2026-12-15"
+    },
+    {
+      "name": "Starmax",
+      "what": "برنامج ولاء: تصرف باي في محلات مشتركة وتكسب نقاط.",
+      "status": "pi-named",
+      "statusNote": "المركز التاني في هاكاثون 2025.",
+      "url": null,
+      "category": "تجارة",
+      "flags": ["تطبيق مجتمعي.", "برامج الولاء بتجمع بيانات عن مشترياتك، اقرأ شروطها."],
+      "sourceIds": ["hackathon-2025"],
+      "readOn": "2026-12-15"
+    },
+    {
+      "name": "RUN FOR PI",
+      "what": "لعبة جري بتشتري فيها boosters وتفتح مراحل بباي.",
+      "status": "pi-named",
+      "statusNote": "المركز التالت في هاكاثون 2025.",
+      "url": null,
+      "category": "ألعاب",
+      "flags": ["تطبيق مجتمعي.", "الفلوس اللي بتتصرف جوه اللعبة على حاجات رقمية، ومش مضمون ترجع."],
+      "sourceIds": ["hackathon-2025"],
+      "readOn": "2026-12-15"
+    },
+    {
+      "name": "Kindrek",
+      "what": "تعارف وتواصل، بيدفع فيه مقابل ميزات مدفوعة.",
+      "status": "pi-named",
+      "statusNote": "تطبيق اتذكر في قايمة التقدير الخاص في هاكاثون 2025.",
+      "url": null,
+      "category": "تواصل",
+      "flags": ["تطبيق مجتمعي.", "خدمات التعارف المدفوعة لازم تتشاف شروطها وإلغاء الاشتراك قبل الدفع."],
+      "sourceIds": ["hackathon-2025"],
+      "readOn": "2026-12-15"
+    },
+    {
+      "name": "Workflet for Pi",
+      "what": "تطبيق شغل/مهام، اتذكر في التقدير الخاص بهاكاثون 2025.",
+      "status": "pi-named",
+      "statusNote": "اتذكر في قايمة التقدير الخاص في هاكاثون 2025.",
+      "url": null,
+      "category": "أدوات",
+      "flags": ["تطبيق مجتمعي، معلوماتي عنه من مدونة باي بس."],
+      "sourceIds": ["hackathon-2025"],
+      "readOn": "2026-12-15"
+    },
+    {
+      "name": "PallyPay",
+      "what": "مدفوعات، اتذكر في التقدير الخاص بهاكاثون 2025.",
+      "status": "pi-named",
+      "statusNote": "اتذكر في قايمة التقدير الخاص في هاكاثون 2025.",
+      "url": null,
+      "category": "أدوات",
+      "flags": ["أي تطبيق مدفوعات بيزود عدد الأطراف اللي بتأمنها، ابدأ بمبلغ صغير."],
+      "sourceIds": ["hackathon-2025"],
+      "readOn": "2026-12-15"
+    },
+    {
+      "name": "SimpleJoy",
+      "what": "تطبيق مجتمعي، اتذكر في التقدير الخاص بهاكاثون 2025.",
+      "status": "pi-named",
+      "statusNote": "اتذكر في قايمة التقدير الخاص في هاكاثون 2025.",
+      "url": null,
+      "category": "أدوات",
+      "flags": ["معلوماتي عنه من مدونة باي بس."],
+      "sourceIds": ["hackathon-2025"],
+      "readOn": "2026-12-15"
+    },
+    {
+      "name": "Agora Pulse",
+      "what": "تطبيق مجتمعي، اتذكر في التقدير الخاص بهاكاثون 2025.",
+      "status": "pi-named",
+      "statusNote": "اتذكر في قايمة التقدير الخاص في هاكاثون 2025.",
+      "url": null,
+      "category": "أدوات",
+      "flags": ["معلوماتي عنه من مدونة باي بس."],
+      "sourceIds": ["hackathon-2025"],
+      "readOn": "2026-12-15"
+    }
+  ],
+
+  "quiz": {
+    "intro": "خمس أسئلة قصيرة عن اللي قدامك. مفيش إجابة صح وإجابة غلط، اختار اللي حصل فعلًا.",
+    "questions": [
+      {
+        "id": "passphrase",
+        "q": "هل أي حد أو أي صفحة طلب منك العبارة السرية بتاعت المحفظة (الـ12 أو الـ24 كلمة) أو المفتاح الخاص؟",
+        "options": [
+          { "t": "أيوه، طلبها", "w": 10 },
+          { "t": "لأ، محدش طلبها", "w": 0 },
+          { "t": "مش متأكد", "w": 4 }
+        ],
+        "why": "باي بتقول صريح: العبارة السرية متتكتبش غير في wallet.pinet.com جوه Pi Browser، ومفيش حد من فريق باي بيطلبها. اللي بياخدها بياخد المحفظة كلها.",
+        "sourceIds": ["wallet-safety", "safety"]
+      },
+      {
+        "id": "where",
+        "q": "إنت فاتح الحاجة دي فين؟",
+        "options": [
+          { "t": "جوه Pi Browser", "w": 0 },
+          { "t": "في متصفح تاني (كروم، سفاري، فيسبوك، تليجرام)", "w": 3 },
+          { "t": "مش عارف", "w": 2 }
+        ],
+        "why": "مؤشرات شريط العنوان اللي بتميز التطبيقات الرسمية موجودة في Pi Browser بس. بره Pi Browser إنت مش شايف المؤشرات دي، وأي صفحة تقدر تقلد شكل المحفظة.",
+        "sourceIds": ["browser-update", "wallet-safety"]
+      },
+      {
+        "id": "source",
+        "q": "اللينك أو التطبيق جالك منين؟",
+        "options": [
+          { "t": "من قناة رسمية (مركز أمان باي، واجهة الإيكوسيستم)", "w": 0 },
+          { "t": "من صاحب أو جروب أو إعلان", "w": 4 },
+          { "t": "مش فاكر", "w": 3 }
+        ],
+        "why": "باي بتقول إن قنواتها الرسمية كلها متدرجة في مركز الأمان، وأي حاجة مش هناك مش رسمية حتى لو بتقول إنها كده.",
+        "sourceIds": ["safety", "wallet-safety"]
+      },
+      {
+        "id": "walletask",
+        "q": "الصفحة أو التطبيق بيطلب منك \"تفعيل\" أو \"ترحيل\" أو \"تأكيد\" المحفظة؟",
+        "options": [
+          { "t": "أيوه", "w": 6 },
+          { "t": "لأ", "w": 0 },
+          { "t": "مش متأكد", "w": 3 }
+        ],
+        "why": "المحفظة مش محتاجة حد يفعّلها أو يرحّلها لك. الطلبات دي من أشهر أشكال الصفحات اللي بتاخد العبارة السرية.",
+        "sourceIds": ["wallet-safety", "bitget-phishing"]
+      },
+      {
+        "id": "promise",
+        "q": "في حاجة اتوعدت بيها مقابل حاجة تعملها (باي مجاني، جوايز، أرباح، استعجال)؟",
+        "options": [
+          { "t": "أيوه، في وعد", "w": 5 },
+          { "t": "لأ، مفيش وعود", "w": 0 },
+          { "t": "مش متأكد", "w": 2 }
+        ],
+        "why": "الوعود بالباي المجاني والجوايز والاستعجال من أنماط النصب الموثقة على مستخدمي باي. مفيش حاجة مجانية محتاجة محفظتك.",
+        "sourceIds": ["cryptocompass", "wallet-safety"]
+      }
+    ],
+    "verdicts": [
+      {
+        "min": 12,
+        "needsStrong": true,
+        "label": "خطر عالي — متكملش",
+        "tone": "bad",
+        "text": "الإجابات دي فيها أكتر من مؤشر خطر قوي. لو العبارة السرية اتكتبت في أي مكان غير wallet.pinet.com جوه Pi Browser، اعتبر المحفظة مكشوفة وانقل اللي فيها لمحفظة جديدة على طول."
+      },
+      {
+        "min": 5,
+        "label": "خد بالك — في مؤشرات خطر",
+        "tone": "warn",
+        "text": "مفيش حاجة هنا مؤكدة إنها نصب، بس فيه مؤشرات تستاهل توقف عندها قبل ما تكمل. اقرأ أسباب كل إجابة تحت، وافتح الحاجة من واجهة الإيكوسيستم أو من لينك في مركز أمان باي."
+      },
+      {
+        "min": 0,
+        "label": "المؤشرات اللي عندك مطمنة",
+        "tone": "ok",
+        "text": "الإجابات دي مفيهاش مؤشرات خطر معروفة. ده مش ضمان إن الحاجة سليمة: الأداة بتسأل عن خمس حاجات بس، ومش بتفتح الموقع ولا بتعرف مين صاحبه."
+      }
+    ]
+  }
+}
