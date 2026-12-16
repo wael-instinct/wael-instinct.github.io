@@ -246,7 +246,7 @@
     if (/الخدمات|بتعملوا ايه|عندكم ايه|services/.test(n)) return this.say(priceList());
     if (hit(n, GREET_K)) return this.say('أهلًا بيك في ' + CLINIC.name + ' 👋 أنا مساعد العيادة. أقدر أقولك الأسعار والمواعيد، وأحجزلك ميعاد، أو أسيب رقمك لفريق العيادة. تحب نساعدك في إيه؟');
     if (hit(n, THANKS_K)) return this.say('العفو 🙂 لو محتاج حاجة تانية أنا هنا.');
-    return this.handoff(txt);
+    return this.handoffOffer(txt);
   };
 
   function priceLine(svc) { return svc.name + ': ' + svc.price + '.'; }
@@ -383,6 +383,14 @@
       this.state = null;
       return this.say('مفيش كود ولا رقم واضح. لو حابب تلغي حجز ابعتلي كود الحجز من رسالة التأكيد.');
     }
+    if (this.state === 'offer') {
+      if (/سيب|رقم|اتصل|كلموني|كلمني|hand/.test(n)) {
+        this.state = 'handoff';
+        return this.say('تمام، اكتب رقم موبايلك وفريق العيادة هيكلمك في مواعيد العمل.');
+      }
+      this.state = null;
+      return this.route(n, txt);
+    }
     if (this.state === 'handoff') {
       const ph = validPhone(txt);
       if (!ph) return this.say('اكتب رقم موبايل صحيح (11 رقم بيبدأ بـ 01)، أو اكتب "بلاش" لو مش عايز.');
@@ -411,6 +419,13 @@
     this.draft.date = ds;
     this.state = 'slot';
     return this.say('المواعيد الفاضية يوم ' + prettyDate(ds) + ':', list.slice(0, 6).map(x => [prettyTime(x), 'الساعة ' + x]));
+  };
+
+  Engine.prototype.handoffOffer = function (txt) {
+    this.state = 'offer';
+    this.draft.note = txt;
+    return this.say('مش متأكد إني أقدر أجاوب على ده، ومش هخمّن. أقدر أقولك الأسعار والمواعيد وأحجزلك، أو أسيب رسالتك لفريق العيادة يرد عليك.',
+      [['الأسعار والمواعيد', 'الأسعار كام؟'], ['احجز ميعاد', 'عايز أحجز'], ['سيب رقمي للعيادة', 'سيب رقمي']]);
   };
 
   Engine.prototype.handoff = function (txt) {
