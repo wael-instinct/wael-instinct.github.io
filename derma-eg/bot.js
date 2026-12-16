@@ -141,6 +141,7 @@
     return out;
   }
   function parseTime(n) {
+    if (validPhone(n)) return null;
     let m = n.match(/(\d{1,2})\s*[:.]\s*(\d{2})/);
     if (m) return pad(+m[1]) + ':' + m[2];
     m = n.match(/(\d{1,2})/);
