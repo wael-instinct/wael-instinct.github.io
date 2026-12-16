@@ -447,7 +447,7 @@
     this.state = null;
     this.draft = {};
     return this.say('تم الحجز ✅\n' + b.service + '\n' + prettyDate(b.date) + ' الساعة ' + prettyTime(b.time) + '\nمع ' + b.doctor +
-      '\nكود الحجز: ' + b.code + '\nلو عايز تلغيه اكتب: إلغاء الحجز ' + b.code + '\n\n(صاحب العيادة وصله تنبيه بالميعاد على الموبايل.)');
+      '\nكود الحجز: ' + b.code + '\nلو عايز تلغيه اكتب: إلغاء الحجز ' + b.code + '\n\n(الحجز محفوظ في المتصفح ده للديمو. في النسخة الشغالة الحجز بيوصل لصاحب العيادة على موبايله، والتقويم مشترك بين كل الناس.)');
   };
 
   const API = { CLINIC: CLINIC, SERVICES: SERVICES, Engine: Engine, norm: norm, slotsFor: slotsFor, cairoNow: cairoNow, prettyDate: prettyDate, prettyTime: prettyTime, matchService: matchService };
